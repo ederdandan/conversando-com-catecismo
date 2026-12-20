@@ -168,27 +168,32 @@ function conferePonto(p, onde) {
   const doCic = raizes(texto);
   const achou = [...doPonto].filter((w) => doCic.has(w)).length;
   const taxa = achou / doPonto.size;
-  if (taxa < 0.3) aviso(onde, `ponto com pouca relação aparente com § ${p.cic.map(([a, b]) => (a === b ? a : `${a}-${b}`)).join(', ')} (${Math.round(taxa * 100)}%): "${p.t.slice(0, 90)}…"`);
+  if (process.env.TAXAS) console.log(Math.round(taxa*100), onde, p.t.slice(0,50)); if (taxa < 0.4) aviso(onde, `ponto com pouca relação aparente com § ${p.cic.map(([a, b]) => (a === b ? a : `${a}-${b}`)).join(', ')} (${Math.round(taxa * 100)}%): "${p.t.slice(0, 90)}…"`);
 }
 
 // ---------- dúvidas e objeções escolhidas pelos § ----------
-function escolherPorCic(itens, faixas, quantos = 5) {
-  const dentro = (n) => faixas.some(([a, b]) => n >= a && n <= b);
+// Candidatas: as que citam só § do tema. Preferência: as que citam os § usados nos pontos do "Iluminar".
+// Uma por § inicial, para variar os assuntos.
+function escolherPorCic(itens, faixas, foco, quantos = 5) {
+  const dentro = (fx) => (n) => fx.some(([a, b]) => n >= a && n <= b);
+  const noTema = dentro(faixas);
+  const noFoco = dentro(foco);
   const nums = (it) => (it.cic || []).flatMap((c) => {
     if (Array.isArray(c)) { const [a, b] = c; return Array.from({ length: b - a + 1 }, (_, k) => a + k); }
     const m = String(c).match(/^(\d+)(?:-(\d+))?$/); if (!m) return [];
     const a = Number(m[1]); const b = Number(m[2] ?? m[1]); return Array.from({ length: b - a + 1 }, (_, k) => a + k);
   });
-  const cand = itens.map((it) => { const ns = nums(it); const d = ns.filter(dentro).length; return { it, d, todo: ns.length && d === ns.length, primeiro: Math.min(...ns) }; })
-    .filter((x) => x.d > 0);
-  const cheios = cand.filter((x) => x.todo).sort((a, b) => a.primeiro - b.primeiro);
-  const parciais = cand.filter((x) => !x.todo).sort((a, b) => b.d - a.d || a.primeiro - b.primeiro);
-  // Espalha a escolha ao longo da faixa de § para não pegar só o começo.
+  const cand = itens.map((it) => {
+    const ns = nums(it);
+    const d = ns.filter(noTema).length;
+    return { it, d, todo: ns.length > 0 && d === ns.length, foco: ns.filter(noFoco).length, primeiro: Math.min(...ns) };
+  }).filter((x) => x.d > 0)
+    .sort((a, b) => (b.todo - a.todo) || (b.foco > 0) - (a.foco > 0) || b.d - a.d || a.primeiro - b.primeiro);
   const pegos = [];
-  if (cheios.length <= quantos) pegos.push(...cheios);
-  else for (let k = 0; k < quantos; k++) pegos.push(cheios[Math.floor((k + 0.5) * cheios.length / quantos)]);
-  for (const x of parciais) { if (pegos.length >= quantos) break; pegos.push(x); }
-  return pegos.map((x) => x.it.id);
+  const vistos = new Set();
+  for (const x of cand) { if (pegos.length >= quantos) break; if (vistos.has(x.primeiro)) continue; vistos.add(x.primeiro); pegos.push(x); }
+  for (const x of cand) { if (pegos.length >= quantos) break; if (!pegos.includes(x)) pegos.push(x); }
+  return pegos.sort((a, b) => a.primeiro - b.primeiro).map((x) => x.it.id);
 }
 
 // ---------- montagem ----------
@@ -215,8 +220,9 @@ for (const t of temas.values()) {
   t.biblia ??= [];
   for (const id of t.faq || []) if (!idsFaq.has(id)) erro(`${t.id}: dúvida ${id} não existe`);
   for (const id of t.objecoes || []) if (!idsOb.has(id)) erro(`${t.id}: objeção ${id} não existe`);
-  if (!t.faq && t.cic) t.faq = escolherPorCic(faq, t.cic);
-  if (!t.objecoes && t.cic) t.objecoes = escolherPorCic(objecoes, t.cic);
+  const foco = Object.values(t.roteiros).flatMap((r) => r.iluminar?.pontos.flatMap((p) => p.cic) || []);
+  if (!t.faq && t.cic) t.faq = escolherPorCic(faq, t.cic, foco.length ? foco : t.cic);
+  if (!t.objecoes && t.cic) t.objecoes = escolherPorCic(objecoes, t.cic, foco.length ? foco : t.cic);
   for (const [pub, r] of Object.entries(t.roteiros)) {
     const onde = `${t.id}/${pub}`;
     for (const k of ['objetivo', ...PASSOS]) if (!r[k]) erro(`${onde}: falta ${k}`);
