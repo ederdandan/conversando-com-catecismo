@@ -1,0 +1,66 @@
+// Infantil (7–10 anos): encontros de 45 min. As trilhas mais curtas são seleções da de 5 anos.
+
+# trilha: infantil-2anos | infantil | 2 anos | 60
+## 1º ano · Deus nos ama
+- desejo-de-deus
+- ler-a-biblia
+- criacao-ser-humano
+- i-imagem-de-deus
+- i-anjos
+- pecado-original
+- p-noe-alianca
+- p-abraao
+- i-jose-egito
+- p-moises-exodo
+- i-dez-mandamentos
+- p-davi-profetas
+- i-salmos
+- maria-mae-de-deus
+- i-jose-pai
+- p-infancia-jesus
+- p-batismo-tentacoes
+- trindade
+- i-providencia
+- i-sinal-da-cruz
+- i-oracoes-basicas
+- i-igreja-casa
+- i-gratidao
+- jesus-deus-homem
+- p-discipulos
+## 2º ano · Jesus, o perdão e a Eucaristia
+- p-parabolas
+- i-bom-pastor
+- p-milagres
+- i-jesus-criancas
+- i-mandamento-amor
+- mandamentos-2-3
+- mandamento-4
+- mandamento-5
+- mandamentos-7-10
+- mandamento-8
+- espirito-santo
+- igreja-povo-corpo
+- sete-sacramentos
+- batismo
+- pecado
+- i-consciencia
+- i-filho-prodigo
+- penitencia
+- i-confissao-passos
+- i-ultima-ceia
+- paixao-morte
+- ressurreicao
+- eucaristia
+- i-presenca-real
+- p-missa-partes
+- i-comungar-bem
+- i-primeira-comunhao
+## Tempos litúrgicos · encaixe quando chegar o tempo
+- advento
+- natal
+- quaresma
+- semana-santa
+- pascoa
+- pentecostes
+- maria-ano-liturgico
+- santos-finados
