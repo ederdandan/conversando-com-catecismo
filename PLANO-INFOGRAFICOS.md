@@ -1,11 +1,11 @@
 # Plano — Infográficos ilustrados e analogias dos roteiros
 
 Acompanha a seção **Para catequistas** (ver `PLANO-CATEQUISTAS.md` e `CONTEXTO.md`).
-Atualizado em 20/12/2026.
+Atualizado em 20/12/2026 (v61).
 
 ## Decisão atual
-- **Ferramenta principal agora: Gemini, opção "Imagens"** (Nano Banana), na conta Plus dos cadernos (`/u/1/`). O estilo fica parecido com o do NotebookLM.
-- **NotebookLM** volta quando o limite liberar (por volta das 21h).
+- **Gemini, opção "Imagens"** (Nano Banana), na conta Plus dos cadernos (`/u/1/`): **gera 10 infográficos numa só chamada** (teste de 20/12: 10 de 10, 9 aprovados). Antes de abrir o Gemini, avisar o usuário para trocar de conta.
+- **NotebookLM**: cerca de 60 por dia, libera por volta das 21h.
 - **ChatGPT: não usar.** O texto saiu correto, mas o visual é diferente demais (cartoon, outra diagramação) e misturaria estilos nas trilhas.
 
 ## O que já está pronto
@@ -19,29 +19,31 @@ Atualizado em 20/12/2026.
   - [ ] Crisma: +2 por roteiro (71) → `data/catequese/analogias/crisma.txt`
   - [ ] Adultos: +2 por roteiro (89) → `data/catequese/analogias/adultos.txt`
 
-### Ilustrados publicados (celular 9:16), v60
+### Ilustrados publicados (celular 9:16), v61
 
 | Público | Publicados | Total | Faltam |
 |---|---|---|---|
-| Infantil | 31 | 150 | 119 |
-| Perseverança | 1 | 90 | 89 |
+| Infantil | 40 | 150 | 110 |
+| Perseverança | 17 | 90 | 73 |
 | Crisma | 1 | 71 | 70 |
 | Adultos | 1 | 89 | 88 |
 
-- **Para refazer:** `i-samuel` (infantil). O sacerdote Eli saiu vestido de bispo católico. O PNG está em `infograficos/refazer/`.
-- **Gerados no NotebookLM e ainda não baixados:** Perseverança 17, Crisma 7, Adultos 4 (cadernos "Infográficos · …").
+- **Para refazer** (arquivos em `infograficos/refazer/`):
+  - `i-samuel` (infantil): o sacerdote Eli saiu vestido de bispo católico.
+  - `jesus-deus-homem` (infantil, Gemini): desenhou dois Jesus lado a lado, um humano e um divino, o que sugere duas pessoas.
+  - `pecado-original` (perseverança): a comparação do antivírus saiu com "(§ 404)", e comparação não leva §.
+- **Gerados no NotebookLM e ainda não baixados:** Crisma 7, Adultos 4. Na Perseverança há 1 agendado para depois das 21h.
 - **Formato TV/computador (16:9):** nada publicado ainda. Fazer depois do celular, com os prompts `infograficos/prompts/*-tv.txt`.
 
 ## Como produzir
 
 Ferramentas locais na pasta `infograficos/`. Ela fica fora do git: o `.gitignore` usa **`/infograficos/`**, com barra. Sem a barra, a regra ignorava também `web/img/infograficos`.
 
-### Gemini (agora)
-1. Abrir `gemini.google.com/u/1/image` (opção "Imagens") e escolher a proporção **9:16**.
-2. Anexar a imagem de referência: uma aprovada, reduzida, por exemplo `originais/desejo-de-deus-infantil-celular.png`.
-3. Colar o prompt de `infograficos/prompt-estilo.txt` (modelo do Abraão), trocando tema, público e CONTEÚDO pelo roteiro. O conteúdo sai de `web/data/catequese.json`: objetivo, pontos com §, analogias, Bíblia e compromisso.
-   - Acrescentar ao prompt: **"números de § em letra grande"**, porque no teste saíram pequenos.
-4. Baixar em tamanho original e salvar como `infograficos/originais/<tema>-<público>-celular.png`.
+### Gemini (lote de 10)
+1. `node infograficos/gemini-lote.mjs <público> <tema1> … <tema10> > infograficos/gemini-lote.txt` monta um prompt único (estilo, regras e o conteúdo de cada roteiro, com "§ em letra grande").
+2. Abrir `gemini.google.com/u/1/image`, anexar a referência reduzida (`originais/desejo-de-deus-infantil-celular.png`, 720 px), colar o prompt e escolher a proporção **9:16** e o formato **Imagem**.
+3. Saem 10 imagens de 756×1344 na tela. Em "⋯ → Baixar" vem o tamanho original (1512×2688 JPEG).
+4. **Baixar uma de cada vez, com uns 20 s entre elas.** Cliques seguidos se perdem enquanto o Gemini prepara o download, e todos os arquivos saem com o mesmo nome (`Gemini_Generated_Image_….jpeg`, `(1)`, `(2)`…). Por isso, conferir o título de cada um antes de renomear para `originais/<tema>-<público>-celular.jpg`.
 
 ### NotebookLM (quando liberar, por volta das 21h)
 1. Usar a conta Plus dos cadernos (`authuser=1`), um caderno por público.
@@ -62,14 +64,20 @@ Ferramentas locais na pasta `infograficos/`. Ela fica fora do git: o `.gitignore
 
    As reprovadas vão para `infograficos/refazer/`.
 2. **Converter** com PIL: 1080 px de largura, WEBP com qualidade 82 e method 6, em `web/img/infograficos/`.
-3. `node scripts/montar-catequese.mjs` → `npm test` → subir `VERSAO` em `web/sw.js` (próxima: **v61**) → commit e push.
+3. `node scripts/montar-catequese.mjs` → `npm test` → subir `VERSAO` em `web/sw.js` (próxima: **v62**) → commit e push.
 4. Conferir com `git ls-files web/img/infograficos` se as imagens entraram no commit.
 
+No NotebookLM, o arquivo baixado às vezes chega segundos depois. Renomear pelo nome do arquivo (título), nunca pelo "mais recente".
+
 ## Próximos passos (em ordem)
-1. [ ] Baixar, renomear, revisar e publicar os 28 já gerados no NotebookLM: Perseverança 17, Crisma 7, Adultos 4.
-2. [ ] Gerar no **Gemini** o restante do Infantil (119), em lotes, revisando e publicando a cada ~20.
+1. [x] Perseverança: 17 baixados, 16 publicados (v61).
+   - [ ] Crisma 7 e Adultos 4: baixar, revisar e publicar.
+2. [ ] Gerar no **Gemini**, em lotes de 10, o restante do Infantil (110): 9 publicados no teste (v61).
 3. [ ] Às ~21h, voltar ao NotebookLM com cerca de 60 por dia: Crisma, depois Perseverança, depois Adultos.
-4. [ ] Refazer `i-samuel` com a regra extra: "Eli é sacerdote do Antigo Testamento, não bispo".
+4. [ ] Refazer os 3 de `refazer/`:
+   - `i-samuel`: "Eli é sacerdote do Antigo Testamento, não bispo".
+   - `jesus-deus-homem`: "um só Jesus em cada cena".
+   - `pecado-original` (perseverança): "comparação sem §".
 5. [ ] Escrever as analogias extras da Crisma e dos Adultos.
 6. [ ] Formato TV/computador (16:9).
 7. [ ] Opcional: apagar os cadernos sem uso da outra conta (não Plus).
