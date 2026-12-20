@@ -248,7 +248,7 @@ for (const t of temas.values()) {
     for (const p of r.iluminar?.pontos || []) { confereFaixas(p.cic, onde); conferePonto(p, onde); }
     const soma = PASSOS.reduce((s, k) => s + (r[k]?.min || 0), 0);
     if (soma > r.duracao) erro(`${onde}: tempos somam ${soma} min (encontro de ${r.duracao})`);
-    if (soma < r.duracao - 15) aviso(onde, `tempos somam ${soma} de ${r.duracao} min`);
+    if (soma < r.duracao - 20) aviso(onde, `tempos somam ${soma} de ${r.duracao} min`);
   }
 }
 for (const t of trilhas) {

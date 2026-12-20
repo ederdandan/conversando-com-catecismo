@@ -9,7 +9,7 @@ Marque `[x]` conforme for concluindo.
 | 1 | Ajustes da validação, ferramentas de lote e YOUCAT | 0 | ✅ feito (YOUCAT pendente) |
 | 2 | Crisma · 2 anos completa | 59 | ✅ feito |
 | 3 | Crisma · 1 ano | 11 combinados (o resto reaproveita a fase 2) | ✅ feito |
-| 4 | Adultos · 2 anos, 1 ano, 6 meses e intensivo | cerca de 80 | |
+| 4 | Adultos · 2 anos, 1 ano, 6 meses e intensivo | 89 | ✅ feito |
 | 5 | Perseverança · 1, 2 e 3 anos | cerca de 90 | |
 | 6 | Infantil · 2 a 5 anos | cerca de 150 | |
 | 7 | Melhorias de uso (busca, progresso da turma, imprimir a trilha) | 0 | |
@@ -87,10 +87,10 @@ Lotes de cerca de 10 encontros:
 
 ## Fase 4 · Adultos (cerca de 80 roteiros)
 
-- [ ] Roteiros `adultos` para os temas da Crisma de 2 anos (linguagem adulta, encontros de 75–90 min, foco na missão do leigo e na vida familiar e profissional)
-- [ ] Trilha de 1 ano: reaproveitar e combinar
-- [ ] Trilha de 6 meses (20 encontros): temas combinados
-- [ ] Trilha intensiva (10 encontros): o essencial do Credo, sacramentos, vida cristã e oração
+- [x] Roteiros `adultos` para os 60 temas da Crisma de 2 anos (90 min; o Iluminar herda os pontos conferidos da Crisma com `iluminar 30: =crisma`)
+- [x] Trilha de 1 ano: mesmos 30 encontros da Crisma de 1 ano, com roteiros adultos
+- [x] Trilha de 6 meses (20 encontros): 9 temas combinados novos (`lotes/adultos-04.md`)
+- [x] Trilha intensiva (10 encontros de 2 h): 9 temas novos (`lotes/adultos-05.md`)
 - [ ] Sua revisão
 
 ---

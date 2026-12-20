@@ -128,3 +128,15 @@
 - missao-leigo
 - c-rito-padrinhos
 
+# trilha: adultos-intensivo | adultos | Intensivo | 10
+## Encontros intensivos
+- ai-deus-fe
+- ai-trindade-criacao-pecado
+- ai-jesus
+- ai-espirito-igreja
+- ai-sacramentos-iniciacao
+- ai-cura-servico
+- ai-vida-em-cristo
+- ai-mandamentos
+- c-oracao-pai-nosso
+- ai-crisma-missao
