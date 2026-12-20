@@ -10,7 +10,7 @@ Marque `[x]` conforme for concluindo.
 | 2 | Crisma · 2 anos completa | 59 | ✅ feito |
 | 3 | Crisma · 1 ano | 11 combinados (o resto reaproveita a fase 2) | ✅ feito |
 | 4 | Adultos · 2 anos, 1 ano, 6 meses e intensivo | 89 | ✅ feito |
-| 5 | Perseverança · 1, 2 e 3 anos | cerca de 90 | |
+| 5 | Perseverança · 1, 2 e 3 anos | 90 | ✅ feito |
 | 6 | Infantil · 2 a 5 anos | cerca de 150 | |
 | 7 | Melhorias de uso (busca, progresso da turma, imprimir a trilha) | 0 | |
 
@@ -97,8 +97,8 @@ Lotes de cerca de 10 encontros:
 
 ## Fase 5 · Perseverança (cerca de 90 roteiros)
 
-- [ ] Definir as trilhas de 1, 2 e 3 anos (aprofundar o que foi visto na Eucaristia: Bíblia, vida cristã, moral, vocação)
-- [ ] Roteiros `perseveranca`, com linguagem de 11–14 anos e mais dinâmicas
+- [x] Trilhas de 1, 2 e 3 anos (`trilhas/perseveranca.md`): 1º ano Jesus e a Bíblia, 2º celebrar e viver, 3º rezar, vocação e missão; a de 3 anos tem os 90 temas e as menores são seleções
+- [x] 90 roteiros `perseveranca` com pontos próprios em linguagem simples (30 temas novos `p-*`); `data/catequese/conferidos.txt` guarda os pontos conferidos à mão
 - [ ] Sua revisão
 
 ---

@@ -166,7 +166,12 @@ function lerTrilhas(arquivo) {
 const PARADAS = new Set('porque quando sobre entre seus suas nosso nossa nossos nossas outro outra outros outras muito muitos todos todas mesmo mesma desde ainda assim cada pelas pelos aquele aquela aqueles aquelas sempre também apenas através somos sendo seria serão podem pode deve devem fazer feito dizer coisa coisas quem onde como qual quais isso esse essa este esta estes estas esses essas ele ela eles elas tudo nada vida deus'.split(' '));
 const norm = (s) => s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
 const raizes = (s) => new Set((norm(s).match(/[a-z]{5,}/g) || []).filter((w) => !PARADAS.has(w)).map((w) => w.slice(0, 5)));
+// Pontos já conferidos à mão contra o texto do CIC (paráfrases simples que o critério automático não reconhece).
+const CONFERIDOS = fs.existsSync(path.join(FONTE, 'conferidos.txt'))
+  ? fs.readFileSync(path.join(FONTE, 'conferidos.txt'), 'utf8').split(/\r?\n/).map((l) => l.trim()).filter((l) => l && !l.startsWith('//'))
+  : [];
 function conferePonto(p, onde) {
+  if (CONFERIDOS.some((c) => p.t.startsWith(c))) return;
   const doPonto = raizes(p.t);
   if (doPonto.size < 4) return;
   const texto = p.cic.flatMap(([a, b]) => Array.from({ length: Math.min(b - a + 1, 40) }, (_, k) => textoPar.get(a + k) || '')).join(' ');
