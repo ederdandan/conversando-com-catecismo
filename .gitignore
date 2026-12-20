@@ -8,3 +8,5 @@ node_modules/
 # PDF do Catecismo usado como fonte no NotebookLM (não vai para o repositório)
 catecismo.pdf
 *.pdf
+/infograficos-teste/
+/infograficos/
