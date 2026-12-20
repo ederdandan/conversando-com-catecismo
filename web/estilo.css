@@ -642,3 +642,52 @@ main.entra-esq { animation: entra-esq .2s ease-out; }
 .obj-verso p { margin: 0; font: italic calc(1rem * var(--escala))/1.6 var(--serif); }
 .obj-verso cite { display: block; margin-top: 4px; font: 600 13px var(--sans); font-style: normal; color: var(--suave); }
 .obj-verso cite .cita { font: inherit; color: var(--acento); background: none; border: 0; padding: 0; cursor: pointer; text-decoration: underline; }
+
+/* ---------- Catequistas ---------- */
+.cq-encontro { padding: 10px 14px; gap: 12px; }
+.cq-encontro .t strong { font: 600 15px/1.3 var(--serif); }
+.cq-encontro small { font-size: 13px; }
+.cq-n { width: 32px; height: 32px; flex: none; border-radius: 10px; display: flex; align-items: center; justify-content: center;
+  font: 700 13px var(--sans); background: var(--acento-suave); color: var(--acento); }
+.cq-pendente { opacity: .62; }
+.cq-pendente .cq-n { background: var(--trilho); color: var(--suave); }
+.cq-roteiro { display: flex; flex-direction: column; gap: 14px; }
+.cq-ficha { display: flex; flex-direction: column; gap: 10px; padding: 14px; border: 1px solid var(--linha); border-radius: 16px; background: var(--superficie); }
+.cq-meta { margin: 0; font: 600 13px var(--sans); color: var(--suave); }
+.cq-objetivo { margin: 0; font: calc(1.0625rem * var(--escala))/1.55 var(--serif); }
+.cq-objetivo .rotulo, .obj-curta .rotulo { margin-bottom: 2px; color: var(--acento); }
+.cq-fontes { display: flex; flex-direction: column; gap: 8px; }
+.cq-fontes .faq-biblia { margin: 0; }
+.cq-fontes strong { font: 600 .8125rem var(--sans); color: var(--acento); }
+.cq-conferir { font-style: normal; color: var(--erro); font-size: .85em; }
+.cq-passo { display: flex; flex-direction: column; gap: 8px; padding-bottom: 14px; border-bottom: 1px solid var(--trilho); }
+.cq-passo h2 { display: flex; align-items: center; gap: 10px; margin: 0; font: 600 18px/1.3 var(--serif); }
+.cq-passo h2 small { margin-left: auto; font: 600 13px var(--sans); color: var(--suave); white-space: nowrap; }
+.cq-num { width: 28px; height: 28px; flex: none; border-radius: 50%; display: flex; align-items: center; justify-content: center;
+  font: 700 13px var(--sans); background: var(--ouro); color: var(--sobre-ouro); }
+.cq-passo > p, .cq-passo li p, .cq-dica li { margin: 0; font: calc(1rem * var(--escala))/1.6 var(--serif); }
+.cq-selo { align-self: flex-start; padding: 2px 8px; border-radius: 999px; border: 1px dashed var(--linha);
+  font: 600 11px var(--sans); letter-spacing: .03em; text-transform: uppercase; color: var(--suave); }
+.faq-analogia .cq-selo { display: inline-block; margin-left: 4px; vertical-align: middle; }
+.cq-pergunta { margin: 0; padding: 10px 14px; border-left: 3px solid var(--ouro); background: var(--alvo); border-radius: 0 10px 10px 0;
+  font: italic calc(1.0625rem * var(--escala))/1.55 var(--serif); }
+.cq-pontos { margin: 0; padding-left: 20px; display: flex; flex-direction: column; gap: 10px; }
+.cq-pontos .fontes-lista { margin-top: 4px; }
+.cq-ajuda { color: var(--suave); font-size: 14px !important; font-family: var(--sans) !important; }
+.cq-dica { border-bottom: 0; padding: 14px; border-radius: 16px; background: var(--alvo); }
+.cq-dica ul { margin: 0; padding-left: 20px; display: flex; flex-direction: column; gap: 6px; }
+.cq-dica p { margin: 0; }
+.cq-dica strong { font: 600 .8125rem var(--sans); color: var(--acento); }
+.cq-acoes { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+.cq-acoes .bt-sec { height: 40px; font-size: 14px; gap: 6px; align-self: auto; }
+.cq-acoes .bt-sec .ic { width: 18px; height: 18px; }
+
+/* Impressão: só o roteiro, sem barras, botões e folhas. */
+@media print {
+  .topo, .abas, .painel, .cab .bt-icone, .cab-icone, .cq-acoes, .bt-compartilhar, .bt-reportar, #aviso-rapido { display: none !important; }
+  body { background: #fff; color: #000; }
+  .cab { position: static; border: 0; }
+  .cq-passo, .faq-item { break-inside: avoid; }
+  .faq-item summary .ic { display: none; }
+  button.cita { border: 0; padding: 0; background: none; color: inherit; }
+}

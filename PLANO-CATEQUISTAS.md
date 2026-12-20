@@ -1,0 +1,129 @@
+# Plano da seção "Para catequistas"
+
+São **8 fases (0 a 7)**. Cada fase termina com testes passando, revisão sua e publicação.
+Marque `[x]` conforme for concluindo.
+
+| Fase | O quê | Roteiros novos | Situação |
+|---|---|---|---|
+| 0 | Protótipo: telas e encontro 27 | 1 | ✅ feito |
+| 1 | Ajustes da validação, ferramentas de lote e YOUCAT | 0 | ✅ feito (YOUCAT pendente) |
+| 2 | Crisma · 2 anos completa | 59 | |
+| 3 | Crisma · 1 ano | cerca de 10 (o resto reaproveita a fase 2) | |
+| 4 | Adultos · 2 anos, 1 ano, 6 meses e intensivo | cerca de 80 | |
+| 5 | Perseverança · 1, 2 e 3 anos | cerca de 90 | |
+| 6 | Infantil · 2 a 5 anos | cerca de 150 | |
+| 7 | Melhorias de uso (busca, progresso da turma, imprimir a trilha) | 0 | |
+
+A ordem segue o que é mais próximo do que já existe: a Crisma serve de base para Adultos, e Adultos e Crisma servem de base para Perseverança e Infantil, que pedem mais adaptação de linguagem.
+
+---
+
+## Regras que valem para todas as fases
+
+- **Doutrina só do Catecismo.** Todo ponto do "Iluminar" tem § e é conferido no texto do CIC (`web/data/catecismo.json`).
+- **YOUCAT só por número**, nunca transcrito (direitos autorais). Número conferido no PDF antes de tirar o "(a conferir)".
+- **Sugestão pedagógica** marcada em acolhida, ver, agir, celebrar e analogias. Nada de costume local, direito canônico ou devoção apresentado como ensinamento da Igreja.
+- **Perguntas e objeções** são ligadas pelos ids que já existem no app (o teste falha se o id não existir).
+- **Revisão de cada lote** igual à das objeções: tirar repetições, frases sem base no CIC e conteúdo pastoral inventado.
+- A cada publicação: `npm test`, subir a `VERSAO` em `web/sw.js`, commit em português.
+
+### Como um encontro vira roteiro
+
+Um **tema** tem um roteiro por público (`roteiros.crisma`, `roteiros.adultos`…). A **trilha** só aponta para o tema.
+Nas trilhas curtas, quando um encontro junta vários assuntos (ex.: "Batismo, Crisma e Eucaristia" no formato de 6 meses), cria-se um **tema combinado** próprio, com roteiro escrito para aquele encontro.
+
+---
+
+## Fase 0 · Protótipo ✅
+
+- [x] Esboço da estrutura (`ESBOCO-CATEQUISTAS.md`)
+- [x] Dados: 4 públicos, 14 trilhas, 60 encontros da Crisma de 2 anos (`web/data/catequese.json`)
+- [x] Telas: público → duração → encontros → roteiro (`web/js/catequese.js`, rota `#/catequistas`)
+- [x] Roteiro completo do encontro 27, com dúvidas e objeções do app, imprimir e compartilhar
+- [x] Testes (`tests/catequese.test.mjs`)
+- [x] Validação: você pediu para seguir com todas as fases e validar no site
+
+**Pronto quando:** você aprovar o formato do roteiro.
+
+---
+
+## Fase 1 · Ajustes e ferramentas
+
+- [x] Aplicar os ajustes pedidos na validação (incluindo a altura do botão Imprimir)
+- [x] Revisar os 8 encontros de tempos litúrgicos (temas e §)
+- [ ] YOUCAT (fica com você, pelo NotebookLM; o PDF é só imagem): conferir no PDF (via NotebookLM) a faixa de números de cada encontro da Crisma de 2 anos; guardar como `youcat` e `youcatConferido: true`
+- [x] `scripts/montar-catequese.mjs`: junta `data/catequese/trilhas/*.md` e `data/catequese/lotes/*.md` (formato de texto descrito no topo do script), valida (§ existentes, ids de dúvidas e objeções, tempos dentro da duração), escolhe dúvidas e objeções pelos § quando o lote não indica, avisa quando um ponto parece não bater com o § citado e publica em `web/data/catequese.json`
+- [x] Formato do lote documentado no topo de `scripts/montar-catequese.mjs` (os roteiros passam a ser escritos aqui mesmo, conferidos com o texto do CIC)
+- [x] Publicar a seção com o encontro 27 (as outras trilhas aparecem como "em preparação")
+
+**Pronto quando:** a seção está no ar e o processo de lotes está testado com 1 lote de exemplo.
+
+---
+
+## Fase 2 · Crisma · 2 anos (59 roteiros)
+
+Lotes de cerca de 10 encontros:
+
+- [ ] Lote 1: encontros 1–10 (Revelação, fé, Trindade, criação, Jesus)
+- [ ] Lote 2: encontros 11–21 (vida de Jesus, Páscoa, Espírito Santo, Igreja, novíssimos)
+- [ ] Lote 3: encontros 22–30, menos o 27 (liturgia e sacramentos)
+- [ ] Lote 4: encontros 31–43 (vida em Cristo e mandamentos)
+- [ ] Lote 5: encontros 44–52 (oração e preparação próxima)
+- [ ] Lote 6: encontros 53–60 (tempos litúrgicos)
+- [ ] Sua revisão de cada lote antes de publicar
+
+**Pronto quando:** os 60 encontros têm roteiro e a trilha mostra "60 roteiros prontos".
+
+---
+
+## Fase 3 · Crisma · 1 ano (30 encontros)
+
+- [ ] Definir a lista dos 30 encontros (quais temas da fase 2 se juntam)
+- [ ] Encontros com um tema só: reaproveitam o roteiro da fase 2
+- [ ] Encontros que juntam temas: escrever os temas combinados (cerca de 10)
+- [ ] Sua revisão
+
+---
+
+## Fase 4 · Adultos (cerca de 80 roteiros)
+
+- [ ] Roteiros `adultos` para os temas da Crisma de 2 anos (linguagem adulta, encontros de 75–90 min, foco na missão do leigo e na vida familiar e profissional)
+- [ ] Trilha de 1 ano: reaproveitar e combinar
+- [ ] Trilha de 6 meses (20 encontros): temas combinados
+- [ ] Trilha intensiva (10 encontros): o essencial do Credo, sacramentos, vida cristã e oração
+- [ ] Sua revisão
+
+---
+
+## Fase 5 · Perseverança (cerca de 90 roteiros)
+
+- [ ] Definir as trilhas de 1, 2 e 3 anos (aprofundar o que foi visto na Eucaristia: Bíblia, vida cristã, moral, vocação)
+- [ ] Roteiros `perseveranca`, com linguagem de 11–14 anos e mais dinâmicas
+- [ ] Sua revisão
+
+---
+
+## Fase 6 · Infantil (cerca de 150 roteiros)
+
+- [ ] Definir as trilhas de 2 a 5 anos (ano a ano, retomando os temas com mais profundidade)
+- [ ] Roteiros `infantil`, com linguagem de 7–10 anos, encontros de 45 min, histórias bíblicas, gestos e cantos
+- [ ] Foco na preparação para a Eucaristia e para a primeira Confissão
+- [ ] Sua revisão
+
+---
+
+## Fase 7 · Melhorias de uso
+
+- [ ] Busca dentro dos roteiros
+- [ ] Marcar encontros já dados com a turma (fica salvo no aparelho)
+- [ ] Imprimir ou gerar PDF de uma trilha inteira
+- [ ] "Encontro do tempo litúrgico": sugestão do encontro conforme a data (Advento, Quaresma…)
+- [ ] Atualizar `CONTEXTO.md` e `spec.md`
+
+---
+
+## Registro
+
+| Data | Fase | O que foi feito | Commit |
+|---|---|---|---|
+| 2026-12-20 | 0 | Protótipo das telas e encontro 27 | (não commitado) |

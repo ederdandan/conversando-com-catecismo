@@ -1,0 +1,9 @@
+{
+  "publicos": [
+    { "id": "infantil", "titulo": "Infantil", "faixa": "7 a 10 anos", "descricao": "Iniciação à vida cristã e preparação para a Eucaristia" },
+    { "id": "perseveranca", "titulo": "Perseverança", "faixa": "11 a 14 anos", "descricao": "Depois da Eucaristia, antes da idade da Crisma" },
+    { "id": "crisma", "titulo": "Crisma", "faixa": "15 a 17 anos", "descricao": "Preparação de adolescentes para a Confirmação" },
+    { "id": "adultos", "titulo": "Adultos", "faixa": "18 anos ou mais", "descricao": "Iniciação cristã e Crisma de adultos" }
+  ],
+  "ordemTrilhas": ["infantil-2anos", "infantil-3anos", "infantil-4anos", "infantil-5anos", "perseveranca-1ano", "perseveranca-2anos", "perseveranca-3anos", "crisma-2anos", "crisma-1ano", "adultos-2anos", "adultos-1ano", "adultos-6meses", "adultos-intensivo"]
+}

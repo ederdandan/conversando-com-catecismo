@@ -9,6 +9,7 @@ import { contarEvento, contarTela } from './metricas.js';
 import { iniciarGestos } from './gestos.js';
 import { aspas, buscarFaq, carregarFaq, htmlListaPerguntas, htmlPergunta, perguntasDoCapitulo, perguntasDoTema } from './faq.js';
 import { buscarObjecoes, carregarObjecoes, htmlListaObjecoes, htmlObjecao, objecoesDoCapitulo, objecoesDoTema } from './objecoes.js';
+import { carregarCatequese, encontroDaTrilha, htmlEncontroLinha, htmlRoteiro, roteiroDe, trilhasDoPublico } from './catequese.js';
 
 const $ = (s, el = document) => el.querySelector(s);
 const main = $('#conteudo');
@@ -154,6 +155,7 @@ function telaInicio(d) {
       <div class="lista-acoes">
         <a class="linha-acao" href="#/duvidas"><span class="icone-caixa">${icone('duvida')}</span><span class="t"><strong>Dúvidas frequentes</strong><small id="n-duvidas">Perguntas de católicos, respondidas com o Catecismo</small></span>${icone('dir')}</a>
         <a class="linha-acao" href="#/objecoes"><span class="icone-caixa">${icone('cruz')}</span><span class="t"><strong>Respostas a objeções</strong><small id="n-objecoes">O que dizer quando questionam a fé católica</small></span>${icone('dir')}</a>
+        <a class="linha-acao" href="#/catequistas"><span class="icone-caixa">${icone('livro')}</span><span class="t"><strong>Para catequistas</strong><small>Roteiros de encontros para cada idade e duração da catequese</small></span>${icone('dir')}</a>
         <a class="linha-acao" href="#/conversar"><span class="icone-caixa">${icone('chat')}</span><span class="t"><strong>Tire uma dúvida</strong><small>${temIA() ? 'Um catequista responde com o Catecismo' : 'Escreva sua pergunta; a resposta vem do Catecismo'}</small></span>${icone('dir')}</a>
       </div>
       <div>
@@ -445,6 +447,76 @@ async function telaObjecoes(d, arg) {
   ligarFormObj();
 }
 
+// ---------- Catequistas: público → duração → encontros → roteiro ----------
+async function telaCatequistas(arg) {
+  let cq;
+  try { cq = await carregarCatequese(); } catch (e) { return telaErro(e); }
+  const [a = '', b = '', c = ''] = arg.split('/');
+  let html;
+  if (a === 't') {
+    const trilha = cq.trilhas.find((t) => t.id === b);
+    if (!trilha) { location.replace('#/catequistas'); return; }
+    const pub = cq.publicos.find((p) => p.id === trilha.publico);
+    if (c) {
+      const enc = encontroDaTrilha(trilha, Number(c));
+      if (!roteiroDe(cq, trilha, enc)) { location.replace(`#/catequistas/t/${trilha.id}`); return; }
+      const [faq, ob] = await Promise.all([carregarFaq().catch(() => null), carregarObjecoes().catch(() => null)]);
+      html = `${cabVoltar(`#/catequistas/t/${trilha.id}`, 'Voltar aos encontros', enc.titulo, `${pub.titulo} · ${trilha.titulo}`)}<div class="tela faq">
+        ${htmlRoteiro(cq, trilha, enc, { faq, ob })}</div>`;
+      document.title = `${enc.titulo} · Catequistas`;
+    } else if (!trilha.encontros.length) {
+      html = `${cabVoltar(`#/catequistas/${pub.id}`, 'Voltar às durações', trilha.titulo, pub.titulo)}<div class="tela">
+        <div class="aviso"><p>Os ${trilha.previstos} encontros desta trilha estão em preparação.</p><p>Enquanto isso, veja a <a href="#/catequistas/t/crisma-2anos">Crisma de 2 anos</a>, que já tem a lista de encontros e um roteiro completo de exemplo.</p></div></div>`;
+    } else {
+      const blocos = trilha.blocos.map((bl) => `<section class="faq-secao"><h2 class="faq-secao-titulo">${esc(bl.titulo)}</h2>
+        <div class="lista-acoes">${bl.encontros.map((e) => htmlEncontroLinha(trilha, e, roteiroDe(cq, trilha, e))).join('')}</div></section>`).join('');
+      html = `${cabVoltar(`#/catequistas/${pub.id}`, 'Voltar às durações', `${pub.titulo} · ${trilha.titulo}`, pub.faixa)}<div class="tela faq">
+        <p class="contagem">${plural(trilha.encontros.length, 'encontro', 'encontros')} · ${plural(trilha.prontos, 'roteiro pronto', 'roteiros prontos')}. Os § indicam a parte do Catecismo de cada encontro.</p>
+        ${blocos}</div>`;
+      document.title = `${pub.titulo} · ${trilha.titulo} · Catequistas`;
+    }
+  } else if (a) {
+    const pub = cq.publicos.find((p) => p.id === a);
+    if (!pub) { location.replace('#/catequistas'); return; }
+    const linhas = trilhasDoPublico(cq, pub.id).map((t) => `<a class="linha-acao" href="#/catequistas/t/${t.id}"><span class="t"><strong>${esc(t.titulo)}</strong><small>${t.encontros.length ? `${plural(t.encontros.length, 'encontro', 'encontros')} · ${plural(t.prontos, 'roteiro pronto', 'roteiros prontos')}` : `${t.previstos} encontros · em preparação`}</small></span>${icone('dir')}</a>`).join('');
+    html = `${cabVoltar('#/catequistas', 'Voltar aos públicos', pub.titulo, pub.faixa)}<div class="tela">
+      <p class="sub">${esc(pub.descricao)}. Quanto tempo tem a preparação na sua comunidade?</p>
+      <div class="lista-acoes">${linhas}</div></div>`;
+    document.title = `${pub.titulo} · Catequistas`;
+  } else {
+    const cartoes = cq.publicos.map((p) => `<a class="cartao-parte" href="#/catequistas/${p.id}"><small>${esc(p.faixa)}</small><strong>${esc(p.titulo)}</strong><span class="cartao-n">${esc(p.descricao)}</span></a>`).join('');
+    html = `${cabecalho('Para catequistas')}<div class="tela">
+      <p class="sub">Roteiros de encontros com base no Catecismo, com referências ao YOUCAT, perguntas frequentes e objeções. O que é acolhida, dinâmica ou analogia vem marcado como sugestão pedagógica.</p>
+      <div><h2 class="rotulo">Para quem é a catequese?</h2><div class="grade-partes">${cartoes}</div></div></div>`;
+    document.title = 'Para catequistas · Catecismo';
+  }
+  main.innerHTML = html;
+}
+
+// Imprimir abre as perguntas e objeções do roteiro (fechadas não saem no papel).
+document.addEventListener('click', (ev) => {
+  if (ev.target.closest('[data-cq-imprimir]')) {
+    main.querySelectorAll('.cq-roteiro details').forEach((el) => { el.open = true; });
+    contarEvento('catequistas/imprimir', 'Imprimir roteiro');
+    window.print();
+  }
+  const b = ev.target.closest('[data-cq-compartilhar]');
+  if (b) compartilharRoteiro(b.dataset.cqCompartilhar);
+});
+
+async function compartilharRoteiro(chave) {
+  const url = `${location.origin}${location.pathname}#/catequistas/t/${chave}`;
+  const titulo = document.title.replace(/ · Catequistas$/, '');
+  contarEvento(`catequistas/compartilhado/${chave}`, titulo);
+  if (navigator.share) {
+    try { await navigator.share({ title: titulo, text: `Roteiro de encontro: ${titulo}`, url }); return; } catch (e) { if (e.name === 'AbortError') return; }
+  }
+  try {
+    await navigator.clipboard.writeText(`Roteiro de encontro: ${titulo}\n\n${url}`);
+    avisoRapido('Link do roteiro copiado');
+  } catch { avisoRapido('Não foi possível copiar'); }
+}
+
 // Fim do capítulo no leitor: "Dúvidas sobre este capítulo", se houver perguntas frequentes dele.
 async function preencherFaqCapitulo(cap) {
   let faq;
@@ -571,6 +643,7 @@ function telaSobre(d) {
   main.innerHTML = `${cabecalho('Mais')}<div class="tela">
     <div class="lista-acoes">
       <div id="linha-instalar"></div>
+      <a class="linha-acao" href="#/catequistas"><span class="icone-caixa">${icone('livro')}</span><span class="t"><strong>Para catequistas</strong><small>Roteiros de encontros com o Catecismo</small></span>${icone('dir')}</a>
       <button type="button" class="linha-acao abrir-ajustes"><span class="icone-caixa"><span class="aa">Aa</span></span><span class="t"><strong>Tamanho da letra e tema</strong><small>Letra maior ou menor e cores do app</small></span>${icone('dir')}</button>
       ${ia
     ? `<button type="button" class="linha-acao" id="bt-sair-ia"><span class="icone-caixa">${icone('chat')}</span><span class="t"><strong>Sair do modo IA</strong><small>O chat volta a responder só pelo Compêndio</small></span>${icone('dir')}</button>`
@@ -613,6 +686,13 @@ function caminhoMetrica(rota, arg) {
   const fixas = { inicio: 'Início', busca: 'Busca', conversar: 'Conversar', entrar: 'Código de convite' };
   if (rota === 'sumario') return ['/ler', 'Ler o Catecismo'];
   if (rota === 'sobre') return ['/mais', 'Mais'];
+  if (rota === 'catequistas') {
+    const [a = '', b = '', c = ''] = arg.split('/');
+    if (!a) return ['/catequistas', 'Catequistas'];
+    if (a === 't' && c) return [`/catequistas/${b}/encontro-${c}`, 'Catequistas: roteiro'];
+    if (a === 't') return [`/catequistas/${b}`, 'Catequistas: trilha'];
+    return [`/catequistas/publico-${a}`, 'Catequistas: público'];
+  }
   if (rota === 'objecoes') {
     const [a = '', b = ''] = arg.split('/');
     if (!a) return ['/objecoes', 'Objeções'];
@@ -648,7 +728,7 @@ async function rotear() {
   const h = decodeURIComponent(location.hash.replace(/^#\/?/, ''));
   const [rota, ...resto] = h.split('/');
   const arg = resto.join('/');
-  const atual = rota === 'p' || rota === 'busca' ? 'sumario' : rota === 'entrar' ? 'sobre' : rota === 'objecoes' ? 'duvidas' : (rota || 'inicio');
+  const atual = rota === 'p' || rota === 'busca' ? 'sumario' : rota === 'entrar' ? 'sobre' : rota === 'objecoes' ? 'duvidas' : rota === 'catequistas' ? 'inicio' : (rota || 'inicio');
   document.querySelectorAll('.nav a, .abas a').forEach((a) => {
     const ativo = a.dataset.rota === atual;
     a.classList.toggle('ativo', ativo);
@@ -669,6 +749,7 @@ async function rotear() {
   if (rota === 'busca' && arg) return telaBusca(d, arg);
   if (rota === 'duvidas') return telaFaq(d, arg);
   if (rota === 'objecoes') return telaObjecoes(d, arg);
+  if (rota === 'catequistas') return telaCatequistas(arg);
   if (rota === 'sobre') return telaSobre(d);
   return telaInicio(d);
 }
