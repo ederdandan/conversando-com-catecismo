@@ -7,7 +7,7 @@ Marque `[x]` conforme for concluindo.
 |---|---|---|---|
 | 0 | Protótipo: telas e encontro 27 | 1 | ✅ feito |
 | 1 | Ajustes da validação, ferramentas de lote e YOUCAT | 0 | ✅ feito (YOUCAT pendente) |
-| 2 | Crisma · 2 anos completa | 59 | |
+| 2 | Crisma · 2 anos completa | 59 | ✅ feito |
 | 3 | Crisma · 1 ano | cerca de 10 (o resto reaproveita a fase 2) | |
 | 4 | Adultos · 2 anos, 1 ano, 6 meses e intensivo | cerca de 80 | |
 | 5 | Perseverança · 1, 2 e 3 anos | cerca de 90 | |
@@ -64,13 +64,13 @@ Nas trilhas curtas, quando um encontro junta vários assuntos (ex.: "Batismo, Cr
 
 Lotes de cerca de 10 encontros:
 
-- [ ] Lote 1: encontros 1–10 (Revelação, fé, Trindade, criação, Jesus)
-- [ ] Lote 2: encontros 11–21 (vida de Jesus, Páscoa, Espírito Santo, Igreja, novíssimos)
-- [ ] Lote 3: encontros 22–30, menos o 27 (liturgia e sacramentos)
-- [ ] Lote 4: encontros 31–43 (vida em Cristo e mandamentos)
-- [ ] Lote 5: encontros 44–52 (oração e preparação próxima)
-- [ ] Lote 6: encontros 53–60 (tempos litúrgicos)
-- [ ] Sua revisão de cada lote antes de publicar
+- [x] Lote 1: encontros 1–10 (Revelação, fé, Trindade, criação, Jesus)
+- [x] Lote 2: encontros 11–21 (vida de Jesus, Páscoa, Espírito Santo, Igreja, novíssimos)
+- [x] Lote 3: encontros 22–30, menos o 27 (liturgia e sacramentos)
+- [x] Lote 4: encontros 31–43 (vida em Cristo e mandamentos)
+- [x] Lote 5: encontros 44–52 (oração e preparação próxima)
+- [x] Lote 6: encontros 53–60 (tempos litúrgicos)
+- [ ] Sua revisão no site (publicado lote a lote)
 
 **Pronto quando:** os 60 encontros têm roteiro e a trilha mostra "60 roteiros prontos".
 
