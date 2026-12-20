@@ -6,5 +6,4 @@
 # trilha: perseveranca-1ano | perseveranca | 1 ano | 30
 # trilha: perseveranca-2anos | perseveranca | 2 anos | 60
 # trilha: perseveranca-3anos | perseveranca | 3 anos | 90
-# trilha: adultos-6meses | adultos | 6 meses | 20
 # trilha: adultos-intensivo | adultos | Intensivo | 10

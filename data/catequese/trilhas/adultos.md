@@ -102,3 +102,29 @@
 - c-rito-padrinhos
 - depois-crisma
 
+# trilha: adultos-6meses | adultos | 6 meses | 20
+## Eu creio
+- a6-deus-revelacao-fe
+- trindade
+- c-criacao-pecado
+- a6-jesus-maria
+- c-pascoa-cristo
+- a6-espirito-igreja
+- a6-comunhao-novissimos
+## Celebrar a fé
+- c-liturgia-sacramentos
+- a6-batismo-confirmacao
+- eucaristia
+- a6-cura
+- a6-servico
+## Viver em Cristo
+- c-dignidade-liberdade
+- a6-virtudes-pecado
+- c-mandamentos-1-3
+- c-mandamentos-4-5
+- a6-mandamentos-6-10
+## Rezar e preparar a Crisma
+- c-oracao-pai-nosso
+- missao-leigo
+- c-rito-padrinhos
+
