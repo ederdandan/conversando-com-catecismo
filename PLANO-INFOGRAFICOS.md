@@ -1,10 +1,11 @@
 # Plano — Infográficos ilustrados e analogias dos roteiros
 
 Acompanha a seção **Para catequistas** (ver `PLANO-CATEQUISTAS.md` e `CONTEXTO.md`).
-Atualizado em 20/12/2026 (v61).
+Atualizado em 20/12/2026 (v72).
 
 ## Decisão atual
 - **Gemini, opção "Imagens"** (Nano Banana), na conta Plus dos cadernos (`/u/1/`): **gera 10 infográficos numa só chamada** (teste de 20/12: 10 de 10, 9 aprovados). Antes de abrir o Gemini, avisar o usuário para trocar de conta.
+- **Muse.ai** (aba do usuário): também gera o lote de 10, com qualidade igual à do Gemini. Entrega 4 imagens por resposta, então é preciso pedir "continue" duas vezes (cerca de 3,5 min por lote). Usado nos lotes 7–11 do Infantil.
 - **NotebookLM**: cerca de 60 por dia, libera por volta das 21h.
 - **ChatGPT: não usar.** O texto saiu correto, mas o visual é diferente demais (cartoon, outra diagramação) e misturaria estilos nas trilhas.
 
@@ -19,18 +20,16 @@ Atualizado em 20/12/2026 (v61).
   - [ ] Crisma: +2 por roteiro (71) → `data/catequese/analogias/crisma.txt`
   - [ ] Adultos: +2 por roteiro (89) → `data/catequese/analogias/adultos.txt`
 
-### Ilustrados publicados (celular 9:16), v61
+### Ilustrados publicados (celular 9:16), v72
 
 | Público | Publicados | Total | Faltam |
 |---|---|---|---|
-| Infantil | 40 | 150 | 110 |
+| Infantil | 150 | 150 | 0 |
 | Perseverança | 17 | 90 | 73 |
 | Crisma | 1 | 71 | 70 |
 | Adultos | 1 | 89 | 88 |
 
 - **Para refazer** (arquivos em `infograficos/refazer/`):
-  - `i-samuel` (infantil): o sacerdote Eli saiu vestido de bispo católico.
-  - `jesus-deus-homem` (infantil, Gemini): desenhou dois Jesus lado a lado, um humano e um divino, o que sugere duas pessoas.
   - `pecado-original` (perseverança): a comparação do antivírus saiu com "(§ 404)", e comparação não leva §.
 - **Gerados no NotebookLM e ainda não baixados:** Crisma 7, Adultos 4. Na Perseverança há 1 agendado para depois das 21h.
 - **Formato TV/computador (16:9):** nada publicado ainda. Fazer depois do celular, com os prompts `infograficos/prompts/*-tv.txt`.
@@ -44,6 +43,14 @@ Ferramentas locais na pasta `infograficos/`. Ela fica fora do git: o `.gitignore
 2. Abrir `gemini.google.com/u/1/image`, anexar a referência reduzida (`originais/desejo-de-deus-infantil-celular.png`, 720 px), colar o prompt e escolher a proporção **9:16** e o formato **Imagem**.
 3. Saem 10 imagens de 756×1344 na tela. Em "⋯ → Baixar" vem o tamanho original (1512×2688 JPEG).
 4. **Baixar uma de cada vez, com uns 20 s entre elas.** Cliques seguidos se perdem enquanto o Gemini prepara o download, e todos os arquivos saem com o mesmo nome (`Gemini_Generated_Image_….jpeg`, `(1)`, `(2)`…). Por isso, conferir o título de cada um antes de renomear para `originais/<tema>-<público>-celular.jpg`.
+
+### Muse.ai (lote de 10)
+1. Montar o prompt com `gemini-lote.mjs` e trocar `(1080x1920)` por `(1512x2688)`. Colar no Muse (Ctrl+V) e enviar. **Não digitar quebra de linha**: o Enter envia a mensagem.
+2. A cada resposta vêm 4 imagens. Mandar "continue" até chegar a 10 de 10.
+3. O download direto é bloqueado. No visualizador, usar **⋯ → Copiar** (1512×2688), depois ArrowLeft para a anterior. O `vigia-clip.ps1` (scratchpad), rodando em segundo plano, salva cada imagem do clipboard em `infograficos/muse-in/`. A cópia sai em ordem inversa.
+4. `python infograficos/muse.py titulos` mostra os títulos e os índices. `python infograficos/muse.py montar infograficos/loteNN <índices na ordem dos temas>` gera `00.jpg…`.
+5. `revisar.mjs` → conferir as prévias → `sh infograficos/publicar.sh <pasta> "<msg>"`.
+6. Para refazer um reprovado, acrescentar uma linha "ATENÇÃO: …" logo depois do cabeçalho do infográfico no prompt.
 
 ### NotebookLM (quando liberar, por volta das 21h)
 1. Usar a conta Plus dos cadernos (`authuser=1`), um caderno por público.
@@ -72,11 +79,11 @@ No NotebookLM, o arquivo baixado às vezes chega segundos depois. Renomear pelo 
 ## Próximos passos (em ordem)
 1. [x] Perseverança: 17 baixados, 16 publicados (v61).
    - [ ] Crisma 7 e Adultos 4: baixar, revisar e publicar.
-2. [ ] Gerar no **Gemini**, em lotes de 10, o restante do Infantil (110): 9 publicados no teste (v61).
+2. [x] Infantil completo, 150/150 (v72): Gemini lotes 1–6 e Muse lotes 7–11.
+   - [ ] Perseverança (73), Crisma (70), Adultos (88) no Gemini/Muse, em lotes de 10.
 3. [ ] Às ~21h, voltar ao NotebookLM com cerca de 60 por dia: Crisma, depois Perseverança, depois Adultos.
 4. [ ] Refazer os 3 de `refazer/`:
-   - `i-samuel`: "Eli é sacerdote do Antigo Testamento, não bispo".
-   - `jesus-deus-homem`: "um só Jesus em cada cena".
+   - [x] `i-samuel` e `jesus-deus-homem`: refeitos no lote 11 (v72).
    - `pecado-original` (perseverança): "comparação sem §".
 5. [ ] Escrever as analogias extras da Crisma e dos Adultos.
 6. [ ] Formato TV/computador (16:9).
