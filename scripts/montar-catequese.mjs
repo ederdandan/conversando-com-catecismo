@@ -20,7 +20,7 @@
 //   ver 10: pergunta de partida || orientação ao catequista
 //   iluminar 20:              (ou "iluminar 30: =crisma" para herdar os pontos do roteiro da Crisma do mesmo tema)
 //   - ponto doutrinal [1303, 1831]
-//   analogia: ...
+//   analogia: ...   (pode repetir: cada linha é uma analogia)
 //   agir 5: ...
 //   celebrar 10: ...
 //   dica: ...                  (pode repetir)
@@ -103,7 +103,7 @@ function lerLote(arquivo, temas) {
     if (!r) {
       if (chave === 'titulo') tema.titulo = valor;
       else if (chave === 'cic') tema.cic = faixasDe(valor, aqui);
-      else if (chave === 'biblia') tema.biblia = lista(valor.replace(/;/g, ';')).flatMap((s) => s.split(/;\s*/));
+      else if (chave === 'biblia') tema.biblia = valor.split(/;\s*/).map((s) => s.trim()).filter(Boolean); // a vírgula separa capítulo e versículo
       else if (chave === 'youcat') tema.youcat = faixasDe(valor, aqui);
       else if (chave === 'youcat-conferido') tema.youcatConferido = /^sim$/i.test(valor);
       else if (chave === 'faq') tema.faq = lista(valor);
@@ -113,7 +113,7 @@ function lerLote(arquivo, temas) {
     }
     const passo = { min: Number(min) || 0 };
     if (chave === 'objetivo' || chave === 'analogia' || chave === 'material') {
-      if (chave === 'analogia') { if (!r.iluminar) erro(`${aqui}: analogia antes do iluminar`); else r.iluminar.analogia = valor; } else r[chave] = valor;
+      if (chave === 'analogia') { if (!r.iluminar) erro(`${aqui}: analogia antes do iluminar`); else (r.iluminar.analogias ??= []).push(valor); } else r[chave] = valor;
     } else if (chave === 'dica') r.dica.push(valor);
     else if (chave === 'ver') {
       const [pergunta, texto = ''] = valor.split(/\s*\|\|\s*/);
@@ -223,7 +223,7 @@ for (const t of temas.values()) for (const r of Object.values(t.roteiros)) {
   const base = temas.get(h.tema)?.roteiros[h.publico]?.iluminar;
   if (!base || base.herda) { erro(`${h.onde}: não há roteiro ${h.tema}/${h.publico} (sem herança) para herdar`); continue; }
   r.iluminar.pontos = [...base.pontos, ...r.iluminar.pontos];
-  r.iluminar.analogia ??= base.analogia;
+  r.iluminar.analogias ??= base.analogias && [...base.analogias];
   delete r.iluminar.herda;
 }
 

@@ -692,7 +692,14 @@ main.entra-esq { animation: entra-esq .2s ease-out; }
 .cq-acoes .bt-sec .ic { width: 18px; height: 18px; }
 
 /* Impressão: só o roteiro, sem barras, botões e folhas. */
+/* Várias analogias; infográfico do roteiro (SVG com largura de 1080, encolhe para caber) */
+.cq-analogias ul { margin: 6px 0 0; padding-left: 20px; }
+.cq-analogias li + li { margin-top: 6px; }
+.cq-info-img svg { display: block; width: 100%; height: auto; max-width: 540px; margin: 0 auto; border-radius: 12px; box-shadow: var(--sombra); }
+
 @media print {
+  .cq-info > .sub { display: none; }
+  .cq-info-img svg { max-width: 100%; box-shadow: none; border-radius: 0; }
   .topo, .abas, .painel, .cab .bt-icone, .cab-icone, .cq-acoes, .bt-compartilhar, .bt-reportar, #aviso-rapido { display: none !important; }
   body { background: #fff; color: #000; }
   .cab { position: static; border: 0; }

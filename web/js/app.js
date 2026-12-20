@@ -10,6 +10,7 @@ import { iniciarGestos } from './gestos.js';
 import { aspas, buscarFaq, carregarFaq, htmlListaPerguntas, htmlPergunta, perguntasDoCapitulo, perguntasDoTema } from './faq.js';
 import { buscarObjecoes, carregarObjecoes, htmlListaObjecoes, htmlObjecao, objecoesDoCapitulo, objecoesDoTema } from './objecoes.js';
 import { buscarRoteiros, carregarCatequese, chaveDados, encontroDaTrilha, gravarDados, htmlEncontroLinha, htmlRoteiro, lerDados, roteiroDe, tempoLiturgico, trilhasDoPublico } from './catequese.js';
+import { baixarPng, medidorCanvas, svgInfografico, usarMedidor } from './infografico.js';
 
 const $ = (s, el = document) => el.querySelector(s);
 const main = $('#conteudo');
@@ -450,6 +451,7 @@ async function telaObjecoes(d, arg) {
 // ---------- Catequistas: público → duração → encontros → roteiro ----------
 // #/catequistas · #/catequistas/<público> · #/catequistas/t/<trilha> · #/catequistas/t/<trilha>/<n>
 // #/catequistas/t/<trilha>/tudo (todos os roteiros, para imprimir) · #/catequistas/busca/<texto>
+// #/catequistas/t/<trilha>/<n>/infografico (imagem do roteiro para baixar)
 const dadosDa = (trilhaId) => lerDados(pref.ler(chaveDados(trilhaId), ''));
 const formCq = (valor = '') => `<form class="busca" id="form-cq" role="search">
     <label>${icone('busca')}
@@ -469,7 +471,7 @@ function htmlTempoLiturgico(trilha) {
 async function telaCatequistas(arg) {
   let cq;
   try { cq = await carregarCatequese(); } catch (e) { return telaErro(e); }
-  const [a = '', b = '', c = ''] = arg.split('/');
+  const [a = '', b = '', c = '', sub = ''] = arg.split('/');
   let html;
   if (a === 'busca') {
     const q = decodeURIComponent(b);
@@ -495,6 +497,16 @@ async function telaCatequistas(arg) {
         <p class="sub">${plural(trilha.prontos, 'roteiro', 'roteiros')}. Na janela de impressão, escolha “Salvar como PDF” para guardar o arquivo. Cada roteiro começa numa página nova.</p>
         ${roteiros}</div>`;
       document.title = `${pub.titulo} · ${trilha.titulo} · Roteiros · Catequistas`;
+    } else if (c && sub === 'infografico') {
+      usarMedidor(medidorCanvas());
+      const enc = encontroDaTrilha(trilha, Number(c));
+      if (!roteiroDe(cq, trilha, enc)) { location.replace(`#/catequistas/t/${trilha.id}`); return; }
+      html = `${cabVoltar(`#/catequistas/t/${trilha.id}/${enc.n}`, 'Voltar ao roteiro', enc.titulo, 'Infográfico')}<div class="tela cq-info">
+        <div class="cq-acoes"><button type="button" class="bt-pri" data-cq-png="${esc(trilha.id)}/${enc.n}">${icone('imagem')}Baixar imagem</button>
+        <button type="button" class="bt-sec" data-cq-imprimir>${icone('imprimir')}Imprimir</button></div>
+        <p class="sub">Imagem para mostrar à turma, projetar ou mandar no grupo. A doutrina é a do roteiro, com os § do Catecismo; analogias e compromisso são sugestões pedagógicas.</p>
+        <div class="cq-info-img">${svgInfografico(cq, trilha, enc)}</div></div>`;
+      document.title = `${enc.titulo} · Infográfico · Catequistas`;
     } else if (c) {
       const enc = encontroDaTrilha(trilha, Number(c));
       if (!roteiroDe(cq, trilha, enc)) { location.replace(`#/catequistas/t/${trilha.id}`); return; }
@@ -552,6 +564,13 @@ document.addEventListener('click', (ev) => {
     main.querySelectorAll('.cq-roteiro details').forEach((el) => { el.open = true; });
     contarEvento('catequistas/imprimir', 'Imprimir roteiro');
     window.print();
+  }
+  const png = ev.target.closest('[data-cq-png]');
+  if (png) {
+    const svg = main.querySelector('.cq-info-img svg');
+    const nome = document.title.replace(/ · Infográfico · Catequistas$/, '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^\w]+/g, '-').replace(/^-|-$/g, '').toLowerCase();
+    contarEvento(`catequistas/infografico/${png.dataset.cqPng}`, 'Baixar infográfico');
+    if (svg) baixarPng(svg.outerHTML, nome || 'infografico').catch(() => avisoRapido('Não foi possível gerar a imagem'));
   }
   const b = ev.target.closest('[data-cq-compartilhar]');
   if (b) compartilharRoteiro(b.dataset.cqCompartilhar);
@@ -752,8 +771,9 @@ function caminhoMetrica(rota, arg) {
   if (rota === 'sumario') return ['/ler', 'Ler o Catecismo'];
   if (rota === 'sobre') return ['/mais', 'Mais'];
   if (rota === 'catequistas') {
-    const [a = '', b = '', c = ''] = arg.split('/');
+    const [a = '', b = '', c = '', d = ''] = arg.split('/');
     if (!a) return ['/catequistas', 'Catequistas'];
+    if (a === 't' && c && d === 'infografico') return [`/catequistas/${b}/encontro-${c}/infografico`, 'Catequistas: infográfico'];
     if (a === 'busca') return ['/catequistas/busca', 'Catequistas: busca'];
     if (a === 't' && c === 'tudo') return [`/catequistas/${b}/todos`, 'Catequistas: imprimir trilha'];
     if (a === 't' && c) return [`/catequistas/${b}/encontro-${c}`, 'Catequistas: roteiro'];

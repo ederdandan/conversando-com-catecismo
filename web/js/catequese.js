@@ -31,7 +31,7 @@ export const roteiroDe = (d, trilha, enc) => d.porTema.get(enc?.tema)?.roteiros?
 
 // ---------- Busca nos roteiros ----------
 // Texto pesquisável de um roteiro: título do tema, objetivo, pontos, analogia, pergunta e dinâmicas.
-const textoRoteiro = (tema, r) => normalizar([tema.titulo, r.objetivo, r.ver.pergunta, r.iluminar.analogia,
+const textoRoteiro = (tema, r) => normalizar([tema.titulo, r.objetivo, r.ver.pergunta, ...(r.iluminar.analogias || []),
   ...r.iluminar.pontos.map((p) => p.t), r.acolhida.texto, r.agir.texto, r.celebrar.texto, tema.biblia.join(' ')].join(' '));
 
 // Resultados: { tema, publico, trilha, enc, titulo } para cada roteiro em que aparecem todas as palavras.
@@ -105,6 +105,14 @@ const faixas = (lista = []) => lista.map(([a, b]) => (b > a ? `${a}–${b}` : `$
 const minutos = (m) => (m ? ` <small>${m} min</small>` : '');
 const SUGESTAO = '<span class="cq-selo">Sugestão pedagógica</span>';
 
+// Analogias para explicar os pontos (sugestão pedagógica; a doutrina está nos pontos acima).
+function htmlAnalogias(lista = []) {
+  if (!lista.length) return '';
+  if (lista.length === 1) return `<p class="faq-analogia"><strong>Para entender:</strong> ${esc(lista[0])} ${SUGESTAO}</p>`;
+  return `<div class="faq-analogia cq-analogias"><strong>Para entender, use uma destas comparações:</strong> ${SUGESTAO}
+      <ul>${lista.map((a) => `<li>${esc(a)}</li>`).join('')}</ul></div>`;
+}
+
 export function htmlEncontroLinha(trilha, enc, pronto, dado = false) {
   const cic = enc.cic?.length ? `CIC ${faixas(enc.cic)}` : '';
   const conteudo = `<span class="cq-n${dado ? ' cq-dado' : ''}">${enc.n}</span><span class="t"><strong>${esc(enc.titulo)}</strong><small>${cic}${pronto ? '' : `${cic ? ' · ' : ''}roteiro em preparação`}${dado ? `${cic ? ' · ' : ''}<span class="cq-dado-txt">${icone('ok')}já dado</span>` : ''}</small></span>`;
@@ -137,7 +145,7 @@ export function htmlRoteiro(d, trilha, enc, { faq, ob, dado = null, acoes = true
     ${secao(1, 'Acolhida e oração inicial', r.acolhida.min, `<p>${esc(r.acolhida.texto)}</p>`, true)}
     ${secao(2, 'Ver: pergunta de partida', r.ver.min, `<blockquote class="cq-pergunta">${esc(r.ver.pergunta)}</blockquote><p>${esc(r.ver.texto)}</p>`, true)}
     ${secao(3, 'Iluminar: o que a Igreja ensina', r.iluminar.min, `<ul class="cq-pontos">${pontos}</ul>
-      ${r.iluminar.analogia ? `<p class="faq-analogia"><strong>Para entender:</strong> ${esc(r.iluminar.analogia)} ${SUGESTAO}</p>` : ''}`)}
+      ${htmlAnalogias(r.iluminar.analogias)}`)}
     ${perguntas.length ? secao(4, 'Perguntas que costumam aparecer', 0, `<p class="cq-ajuda">Respostas prontas do app, com o Catecismo.</p><div class="faq-lista">${perguntas.map((q) => htmlPergunta(q)).join('')}</div>`) : ''}
     ${objecoes.length ? secao(5, 'Objeções que eles vão ouvir', 0, `<p class="cq-ajuda">O que dizer quando questionarem, “com mansidão e respeito” (1Pd 3,15).</p><div class="faq-lista">${objecoes.map((o) => htmlObjecao(o)).join('')}</div>`) : ''}
     ${secao(6, 'Agir: compromisso da semana', r.agir.min, `<p>${esc(r.agir.texto)}</p>`, true)}
@@ -146,6 +154,7 @@ export function htmlRoteiro(d, trilha, enc, { faq, ob, dado = null, acoes = true
       ${r.material ? `<p><strong>Material:</strong> ${esc(r.material)}</p>` : ''}</section>
     ${acoes ? `<div class="cq-acoes">
       ${dado === null ? '' : `<button type="button" class="bt-sec${dado ? ' ativo' : ''}" data-cq-dado="${esc(trilha.id)}/${enc.n}" aria-pressed="${dado}">${icone('ok')}${dado ? 'Encontro dado' : 'Marcar como dado'}</button>`}
+      <a class="bt-sec" href="#/catequistas/t/${esc(trilha.id)}/${enc.n}/infografico">${icone('imagem')}Infográfico</a>
       <button type="button" class="bt-sec" data-cq-imprimir>${icone('imprimir')}Imprimir</button>
       <button type="button" class="bt-sec bt-compartilhar" data-cq-compartilhar="${esc(trilha.id)}/${enc.n}">${icone('compartilhar')}Compartilhar</button>
     </div>` : ''}

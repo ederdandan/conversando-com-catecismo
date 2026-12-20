@@ -2,6 +2,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import { buscarRoteiros, encontroDaTrilha, gravarDados, htmlEncontroLinha, htmlRoteiro, lerDados, pascoa, prepararCatequese, roteiroDe, tempoLiturgico, trilhasDoPublico } from '../web/js/catequese.js';
+import { quebrar, svgInfografico } from '../web/js/infografico.js';
 import { preparar as prepararFaq } from '../web/js/faq.js';
 import { prepararObjecoes } from '../web/js/objecoes.js';
 
@@ -132,4 +133,29 @@ test('encontros dados: guardar, ler e mostrar', () => {
   assert.match(htmlRoteiro(cq, t, e, { dado: true }), /Encontro dado/);
   assert.doesNotMatch(htmlRoteiro(cq, t, e), /data-cq-dado/);
   assert.doesNotMatch(htmlRoteiro(cq, t, e, { acoes: false }), /cq-acoes/);
+});
+
+test('bíblia: cada referência traz livro e capítulo (a vírgula não separa itens)', () => {
+  for (const t of cq.temas) for (const b of t.biblia) assert.match(b, /^[1-3]?\s?[A-ZÁ-Úa-zá-ú]/, `${t.id}: "${b}"`);
+});
+
+test('analogias: todo roteiro tem ao menos uma, em lista', () => {
+  for (const t of cq.temas) for (const [p, r] of Object.entries(t.roteiros)) {
+    assert.ok(Array.isArray(r.iluminar.analogias) && r.iluminar.analogias.length, `${t.id}/${p}`);
+  }
+  const t = cq.trilhas.find((x) => x.id === 'infantil-2anos');
+  const html = htmlRoteiro(cq, t, t.encontros[0], {});
+  assert.match(html, /Para entender/);
+  assert.match(html, /\/infografico"/);
+});
+
+test('infográfico: quebra respeita a largura e todo roteiro gera SVG válido', () => {
+  const linhas = quebrar('palavra '.repeat(40), 300, 30);
+  assert.ok(linhas.length > 1 && linhas.every((l) => l.length <= Math.floor(300 / (30 * 0.53))));
+  for (const t of cq.trilhas) for (const e of t.encontros) {
+    if (!roteiroDe(cq, t, e)) continue;
+    const svg = svgInfografico(cq, t, e);
+    assert.ok(svg.startsWith('<svg') && !/NaN|undefined/.test(svg), `${t.id}/${e.n}`);
+    assert.ok(svg.includes('Catecismo §'), `${t.id}/${e.n}: sem §`);
+  }
 });
