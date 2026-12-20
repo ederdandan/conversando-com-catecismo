@@ -500,12 +500,27 @@ async function telaCatequistas(arg) {
     } else if (c && sub === 'infografico') {
       usarMedidor(medidorCanvas());
       const enc = encontroDaTrilha(trilha, Number(c));
-      if (!roteiroDe(cq, trilha, enc)) { location.replace(`#/catequistas/t/${trilha.id}`); return; }
-      html = `${cabVoltar(`#/catequistas/t/${trilha.id}/${enc.n}`, 'Voltar ao roteiro', enc.titulo, 'Infográfico')}<div class="tela cq-info">
-        <div class="cq-acoes"><button type="button" class="bt-pri" data-cq-png="${esc(trilha.id)}/${enc.n}">${icone('imagem')}Baixar imagem</button>
+      const r = roteiroDe(cq, trilha, enc);
+      if (!r) { location.replace(`#/catequistas/t/${trilha.id}`); return; }
+      const nome = `${enc.titulo} ${pub.titulo}`.normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^\w]+/g, '-').replace(/^-|-$/g, '').toLowerCase();
+      const simples = `<div class="cq-acoes"><button type="button" class="${r.ilustrado ? 'bt-sec' : 'bt-pri'}" data-cq-png="${esc(trilha.id)}/${enc.n}">${icone('imagem')}Baixar imagem</button>
         <button type="button" class="bt-sec" data-cq-imprimir>${icone('imprimir')}Imprimir</button></div>
+        <div class="cq-info-img">${svgInfografico(cq, trilha, enc)}</div>`;
+      if (r.ilustrado) {
+        const fmts = [['celular', 'Celular'], ['tv', 'TV e computador']].filter(([k]) => r.ilustrado[k]);
+        const abas = fmts.length > 1 ? `<div class="cq-formatos" role="group" aria-label="Formato">${fmts.map(([k, t], i) => `<button type="button" class="bt-sec${i ? '' : ' ativo'}" data-cq-formato="${k}" aria-pressed="${!i}">${t}</button>`).join('')}</div>` : '';
+        const imgs = fmts.map(([k, t], i) => `<figure class="cq-ilustrado" data-formato="${k}"${i ? ' hidden' : ''}>
+          <img src="${esc(r.ilustrado[k])}" alt="Infográfico ilustrado: ${esc(enc.titulo)} (${t})" loading="lazy" decoding="async" />
+          <div class="cq-acoes"><a class="bt-pri" href="${esc(r.ilustrado[k])}" download="${nome}-${k}.webp" data-cq-baixar="${esc(trilha.id)}/${enc.n}/${k}">${icone('imagem')}Baixar imagem</a></div></figure>`).join('');
+        html = `${cabVoltar(`#/catequistas/t/${trilha.id}/${enc.n}`, 'Voltar ao roteiro', enc.titulo, 'Infográfico')}<div class="tela cq-info">
+          <p class="sub">Infográfico ilustrado, conferido com o roteiro e os § do Catecismo. Para mostrar à turma ou mandar no grupo.</p>
+          ${abas}${imgs}
+          <details class="cq-simples"><summary>Versão simples (gerada pelo app, para imprimir)</summary>${simples}</details></div>`;
+      } else {
+        html = `${cabVoltar(`#/catequistas/t/${trilha.id}/${enc.n}`, 'Voltar ao roteiro', enc.titulo, 'Infográfico')}<div class="tela cq-info">
         <p class="sub">Imagem para mostrar à turma, projetar ou mandar no grupo. A doutrina é a do roteiro, com os § do Catecismo; analogias e compromisso são sugestões pedagógicas.</p>
-        <div class="cq-info-img">${svgInfografico(cq, trilha, enc)}</div></div>`;
+        ${simples}</div>`;
+      }
       document.title = `${enc.titulo} · Infográfico · Catequistas`;
     } else if (c) {
       const enc = encontroDaTrilha(trilha, Number(c));
@@ -565,6 +580,13 @@ document.addEventListener('click', (ev) => {
     contarEvento('catequistas/imprimir', 'Imprimir roteiro');
     window.print();
   }
+  const fmt = ev.target.closest('[data-cq-formato]');
+  if (fmt) {
+    main.querySelectorAll('[data-cq-formato]').forEach((b) => { const on = b === fmt; b.classList.toggle('ativo', on); b.setAttribute('aria-pressed', String(on)); });
+    main.querySelectorAll('.cq-ilustrado').forEach((f) => { f.hidden = f.dataset.formato !== fmt.dataset.cqFormato; });
+  }
+  const baixar = ev.target.closest('[data-cq-baixar]');
+  if (baixar) contarEvento(`catequistas/ilustrado/${baixar.dataset.cqBaixar}`, 'Baixar infográfico ilustrado');
   const png = ev.target.closest('[data-cq-png]');
   if (png) {
     const svg = main.querySelector('.cq-info-img svg');

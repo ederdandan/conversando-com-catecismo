@@ -154,7 +154,7 @@ export function htmlRoteiro(d, trilha, enc, { faq, ob, dado = null, acoes = true
       ${r.material ? `<p><strong>Material:</strong> ${esc(r.material)}</p>` : ''}</section>
     ${acoes ? `<div class="cq-acoes">
       ${dado === null ? '' : `<button type="button" class="bt-sec${dado ? ' ativo' : ''}" data-cq-dado="${esc(trilha.id)}/${enc.n}" aria-pressed="${dado}">${icone('ok')}${dado ? 'Encontro dado' : 'Marcar como dado'}</button>`}
-      <a class="bt-sec" href="#/catequistas/t/${esc(trilha.id)}/${enc.n}/infografico">${icone('imagem')}Infográfico</a>
+      <a class="bt-sec" href="#/catequistas/t/${esc(trilha.id)}/${enc.n}/infografico">${icone('imagem')}${r.ilustrado ? 'Infográfico ilustrado' : 'Infográfico'}</a>
       <button type="button" class="bt-sec" data-cq-imprimir>${icone('imprimir')}Imprimir</button>
       <button type="button" class="bt-sec bt-compartilhar" data-cq-compartilhar="${esc(trilha.id)}/${enc.n}">${icone('compartilhar')}Compartilhar</button>
     </div>` : ''}

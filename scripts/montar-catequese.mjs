@@ -243,6 +243,16 @@ if (fs.existsSync(dirAnalogias)) for (const f of fs.readdirSync(dirAnalogias).fi
   });
 }
 
+// Infográficos ilustrados (gerados fora e revisados): web/img/infograficos/<tema>-<público>-<celular|tv>.webp
+const dirInfo = path.join(RAIZ, 'web', 'img', 'infograficos');
+if (fs.existsSync(dirInfo)) for (const f of fs.readdirSync(dirInfo)) {
+  const m = f.match(/^([a-z0-9-]+)-(infantil|perseveranca|crisma|adultos)-(celular|tv)\.webp$/);
+  if (!m) { erro(`img/infograficos/${f}: use <tema>-<público>-<celular|tv>.webp`); continue; }
+  const r = temas.get(m[1])?.roteiros[m[2]];
+  if (!r) { erro(`img/infograficos/${f}: não há roteiro ${m[1]}/${m[2]}`); continue; }
+  (r.ilustrado ??= {})[m[3]] = `img/infograficos/${f}`;
+}
+
 const PASSOS = ['acolhida', 'ver', 'iluminar', 'agir', 'celebrar'];
 const confereFaixas = (fx, onde) => {
   for (const [a, b] of fx) {

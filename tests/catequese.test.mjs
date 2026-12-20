@@ -159,3 +159,14 @@ test('infográfico: quebra respeita a largura e todo roteiro gera SVG válido', 
     assert.ok(svg.includes('Catecismo §'), `${t.id}/${e.n}: sem §`);
   }
 });
+
+test('infográficos ilustrados: cada imagem declarada existe e o roteiro mostra o botão', () => {
+  let n = 0;
+  for (const t of cq.temas) for (const r of Object.values(t.roteiros)) for (const src of Object.values(r.ilustrado || {})) {
+    assert.ok(fs.existsSync(new URL(`../web/${src}`, import.meta.url)), src);
+    n++;
+  }
+  assert.ok(n >= 5);
+  const tr = cq.trilhas.find((x) => x.id === 'infantil-2anos');
+  assert.match(htmlRoteiro(cq, tr, tr.encontros.find((e) => e.tema === 'eucaristia'), {}), /Infográfico ilustrado/);
+});

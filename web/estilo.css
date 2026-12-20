@@ -697,6 +697,13 @@ main.entra-esq { animation: entra-esq .2s ease-out; }
 .cq-analogias li + li { margin-top: 6px; }
 .cq-info-img svg { display: block; width: 100%; height: auto; max-width: 540px; margin: 0 auto; border-radius: 12px; box-shadow: var(--sombra); }
 
+.cq-formatos { display: flex; gap: 8px; margin: 0 0 12px; }
+.cq-ilustrado { margin: 0 0 16px; }
+.cq-ilustrado img { display: block; width: 100%; max-width: 540px; height: auto; margin: 0 auto 12px; border-radius: 12px; box-shadow: var(--sombra); }
+.cq-ilustrado[data-formato="tv"] img { max-width: 100%; }
+.cq-simples { margin-top: 8px; }
+.cq-simples summary { cursor: pointer; padding: 8px 0; color: var(--acento); font-weight: 600; }
+
 @media print {
   .cq-info > .sub { display: none; }
   .cq-info-img svg { max-width: 100%; box-shadow: none; border-radius: 0; }
