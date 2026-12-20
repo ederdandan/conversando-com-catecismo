@@ -12,7 +12,7 @@ Marque `[x]` conforme for concluindo.
 | 4 | Adultos · 2 anos, 1 ano, 6 meses e intensivo | 89 | ✅ feito |
 | 5 | Perseverança · 1, 2 e 3 anos | 90 | ✅ feito |
 | 6 | Infantil · 2 a 5 anos | 150 | ✅ feito |
-| 7 | Melhorias de uso (busca, progresso da turma, imprimir a trilha) | 0 | |
+| 7 | Melhorias de uso (busca, progresso da turma, imprimir a trilha) | — | ✅ feito |
 
 A ordem segue o que é mais próximo do que já existe: a Crisma serve de base para Adultos, e Adultos e Crisma servem de base para Perseverança e Infantil, que pedem mais adaptação de linguagem.
 
@@ -114,11 +114,11 @@ Lotes de cerca de 10 encontros:
 
 ## Fase 7 · Melhorias de uso
 
-- [ ] Busca dentro dos roteiros
-- [ ] Marcar encontros já dados com a turma (fica salvo no aparelho)
-- [ ] Imprimir ou gerar PDF de uma trilha inteira
-- [ ] "Encontro do tempo litúrgico": sugestão do encontro conforme a data (Advento, Quaresma…)
-- [ ] Atualizar `CONTEXTO.md` e `spec.md`
+- [x] Busca dentro dos roteiros (`#/catequistas/busca/<texto>`)
+- [x] Marcar encontros já dados com a turma (fica salvo no aparelho)
+- [x] Imprimir ou gerar PDF de uma trilha inteira (`#/catequistas/t/<trilha>/tudo`, um roteiro por página)
+- [x] "Encontro do tempo litúrgico": sugestão do encontro conforme a data (Advento, Quaresma…)
+- [x] Atualizar `CONTEXTO.md` e `spec.md`
 
 ---
 
@@ -126,4 +126,9 @@ Lotes de cerca de 10 encontros:
 
 | Data | Fase | O que foi feito | Commit |
 |---|---|---|---|
-| 2026-12-20 | 0 | Protótipo das telas e encontro 27 | (não commitado) |
+| 2026-12-20 | 0 | Protótipo das telas e encontro 27 | 7a7afd6 |
+| 2026-12-20 | 1–2 | Crisma 2 anos (60) e 1 ano (30) | 13ca2aa, 26ba12f |
+| 2026-12-20 | 3–4 | Adultos 2 anos, 1 ano, 6 meses, intensivo | c37504f, 89962b4, b38b5bf |
+| 2026-12-20 | 5 | Perseverança 1, 2 e 3 anos (90) | a82c0ca |
+| 2026-12-20 | 6 | Infantil 2, 3, 4 e 5 anos (150) | 9dd810f … 012ee7d |
+| 2026-12-20 | 7 | Busca, encontros dados, imprimir trilha, tempo litúrgico | (este) |

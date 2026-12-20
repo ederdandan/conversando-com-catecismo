@@ -1,7 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
-import { encontroDaTrilha, htmlEncontroLinha, htmlRoteiro, prepararCatequese, roteiroDe, trilhasDoPublico } from '../web/js/catequese.js';
+import { buscarRoteiros, encontroDaTrilha, gravarDados, htmlEncontroLinha, htmlRoteiro, lerDados, pascoa, prepararCatequese, roteiroDe, tempoLiturgico, trilhasDoPublico } from '../web/js/catequese.js';
 import { preparar as prepararFaq } from '../web/js/faq.js';
 import { prepararObjecoes } from '../web/js/objecoes.js';
 
@@ -81,4 +81,55 @@ test('html: linha do encontro e roteiro com passos, § clicáveis, dúvidas e ob
   assert.match(h, /a conferir/);
   // Sem dúvidas/objeções carregadas (offline): o roteiro sai sem essas seções, sem erro.
   assert.doesNotMatch(htmlRoteiro(cq, t, e27), /Perguntas que costumam aparecer/);
+});
+
+test('busca nos roteiros: acha por palavra sem acento e aponta para um encontro da trilha', () => {
+  const r = buscarRoteiros(cq, 'zaqueu');
+  assert.ok(r.length >= 1);
+  for (const x of r) {
+    assert.equal(x.enc.tema, x.tema.id);
+    assert.equal(x.trilha.publico, x.publico);
+  }
+  assert.ok(buscarRoteiros(cq, 'PERDÃO').length > 5);
+  assert.equal(buscarRoteiros(cq, 'xyzinexistente').length, 0);
+  assert.equal(buscarRoteiros(cq, ' ').length, 0);
+});
+
+test('tempo litúrgico: Páscoa e tempos pelas datas', () => {
+  const iso = (d) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+  assert.equal(iso(pascoa(2025)), '2025-04-20');
+  assert.equal(iso(pascoa(2026)), '2026-04-05');
+  assert.equal(iso(pascoa(2027)), '2027-03-28');
+  const t = (a, m, d) => tempoLiturgico(new Date(a, m - 1, d))?.tema ?? null;
+  assert.equal(t(2026, 12, 20), 'advento');
+  assert.equal(t(2026, 11, 29), 'advento');
+  assert.equal(t(2026, 11, 28), null);
+  assert.equal(t(2026, 12, 25), 'natal');
+  assert.equal(t(2027, 1, 5), 'natal');
+  assert.equal(t(2026, 2, 18), 'quaresma');
+  assert.equal(t(2026, 3, 29), 'semana-santa');
+  assert.equal(t(2026, 4, 5), 'pascoa');
+  assert.equal(t(2026, 5, 20), 'pentecostes');
+  assert.equal(t(2026, 5, 24), 'pentecostes');
+  assert.equal(t(2026, 5, 30), 'maria-ano-liturgico');
+  assert.equal(t(2026, 11, 1), 'santos-finados');
+  assert.equal(t(2026, 7, 15), null);
+  // As trilhas de 60 encontros ou mais têm os encontros de tempos litúrgicos (as curtas não têm espaço).
+  for (const tr of cq.trilhas.filter((x) => x.encontros.length >= 60)) for (const tema of ['advento', 'natal', 'quaresma', 'pascoa', 'pentecostes']) {
+    assert.ok(tr.encontros.some((e) => e.tema === tema), `${tr.id}: ${tema}`);
+  }
+});
+
+test('encontros dados: guardar, ler e mostrar', () => {
+  assert.deepEqual([...lerDados('3,1,x,,2')], [3, 1, 2]);
+  assert.equal(gravarDados(new Set([5, 2, 9])), '2,5,9');
+  assert.equal(lerDados(null).size, 0);
+  const t = cq.trilhas.find((x) => x.id === 'crisma-2anos');
+  const e = encontroDaTrilha(t, 27);
+  assert.match(htmlEncontroLinha(t, e, true, true), /cq-dado/);
+  assert.doesNotMatch(htmlEncontroLinha(t, e, true, false), /cq-dado/);
+  assert.match(htmlRoteiro(cq, t, e, { dado: false }), /data-cq-dado="crisma-2anos\/27"[^>]*>.*Marcar como dado/);
+  assert.match(htmlRoteiro(cq, t, e, { dado: true }), /Encontro dado/);
+  assert.doesNotMatch(htmlRoteiro(cq, t, e), /data-cq-dado/);
+  assert.doesNotMatch(htmlRoteiro(cq, t, e, { acoes: false }), /cq-acoes/);
 });

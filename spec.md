@@ -148,6 +148,10 @@ No modo IA, quando a IA não responde (sem internet, HTTP 429 por cota/limite, H
   - Tela de configuração: código de convite (salvo em `localStorage`).
   - Aviso: "Respostas geradas por IA com base no Catecismo; confira sempre o texto citado."
   - Histórico salvo neste aparelho até "Nova conversa" (teto de 500 mensagens; sem espaço, descarta as mais antigas). "Nova conversa" mostra "Conversa apagada · Desfazer" por 6 s.
+- **Para catequistas** (`#/catequistas`, dados em `data/catequese.json`)
+  - Público → duração (trilha) → lista de encontros por blocos → roteiro (objetivo, § do tema, Bíblia, YOUCAT por número; acolhida, ver, iluminar com § por ponto, dúvidas e objeções do app, agir, celebrar, dicas e material).
+  - O que é dinâmica, analogia ou gesto aparece marcado como "Sugestão pedagógica"; a doutrina vem só do Catecismo.
+  - Busca nos roteiros (sem acentos), "Marcar como dado" por trilha (salvo no aparelho), imprimir ou salvar em PDF um roteiro ou a trilha inteira (um roteiro por página) e aviso do encontro do tempo litúrgico atual (Advento, Natal, Quaresma, Semana Santa, Páscoa, Pentecostes, Maria, Santos).
 - **Gestos (celular)**: arrastar para o lado troca de aba (Início ⇄ Ler ⇄ Conversar ⇄ Mais); desligado no leitor, com folha aberta, em campos de texto, na lista de fontes e na beirada da tela.
 - **PWA**
   - `manifest.webmanifest` e service worker com `scope`/`start_url` em `/<repo>/`.

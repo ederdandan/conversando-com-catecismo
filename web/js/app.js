@@ -9,7 +9,7 @@ import { contarEvento, contarTela } from './metricas.js';
 import { iniciarGestos } from './gestos.js';
 import { aspas, buscarFaq, carregarFaq, htmlListaPerguntas, htmlPergunta, perguntasDoCapitulo, perguntasDoTema } from './faq.js';
 import { buscarObjecoes, carregarObjecoes, htmlListaObjecoes, htmlObjecao, objecoesDoCapitulo, objecoesDoTema } from './objecoes.js';
-import { carregarCatequese, encontroDaTrilha, htmlEncontroLinha, htmlRoteiro, roteiroDe, trilhasDoPublico } from './catequese.js';
+import { buscarRoteiros, carregarCatequese, chaveDados, encontroDaTrilha, gravarDados, htmlEncontroLinha, htmlRoteiro, lerDados, roteiroDe, tempoLiturgico, trilhasDoPublico } from './catequese.js';
 
 const $ = (s, el = document) => el.querySelector(s);
 const main = $('#conteudo');
@@ -448,49 +448,102 @@ async function telaObjecoes(d, arg) {
 }
 
 // ---------- Catequistas: público → duração → encontros → roteiro ----------
+// #/catequistas · #/catequistas/<público> · #/catequistas/t/<trilha> · #/catequistas/t/<trilha>/<n>
+// #/catequistas/t/<trilha>/tudo (todos os roteiros, para imprimir) · #/catequistas/busca/<texto>
+const dadosDa = (trilhaId) => lerDados(pref.ler(chaveDados(trilhaId), ''));
+const formCq = (valor = '') => `<form class="busca" id="form-cq" role="search">
+    <label>${icone('busca')}
+      <input type="search" name="q" value="${esc(valor)}" placeholder="Buscar nos roteiros (ex.: perdão, Maria, Zaqueu)" aria-label="Buscar nos roteiros" autocomplete="off" enterkeyhint="search" />
+    </label>
+    <button type="submit">Buscar</button>
+  </form>`;
+
+// Aviso do tempo litúrgico com o encontro correspondente da trilha (se ela tiver um).
+function htmlTempoLiturgico(trilha) {
+  const tl = tempoLiturgico();
+  const enc = tl && trilha.encontros.find((e) => e.tema === tl.tema);
+  if (!enc) return '';
+  return `<a class="linha-acao cq-tempo" href="#/catequistas/t/${esc(trilha.id)}/${enc.n}"><span class="t"><small>Estamos no ${esc(tl.nome)}</small><strong>Sugestão: encontro ${enc.n} · ${esc(enc.titulo)}</strong></span>${icone('dir')}</a>`;
+}
+
 async function telaCatequistas(arg) {
   let cq;
   try { cq = await carregarCatequese(); } catch (e) { return telaErro(e); }
   const [a = '', b = '', c = ''] = arg.split('/');
   let html;
-  if (a === 't') {
+  if (a === 'busca') {
+    const q = decodeURIComponent(b);
+    const res = buscarRoteiros(cq, q);
+    const nomePub = new Map(cq.publicos.map((p) => [p.id, p.titulo]));
+    const linhas = res.map((r) => `<a class="linha-acao" href="#/catequistas/t/${esc(r.trilha.id)}/${r.enc.n}"><span class="t"><strong>${esc(r.tema.titulo)}</strong><small>${esc(nomePub.get(r.publico))} · ${esc(r.trilha.titulo)} · encontro ${r.enc.n}</small></span>${icone('dir')}</a>`).join('');
+    html = `${cabVoltar('#/catequistas', 'Voltar aos públicos', 'Busca nos roteiros', '')}<div class="tela faq">${formCq(q)}
+      <p class="contagem">${res.length ? `${plural(res.length, 'roteiro', 'roteiros')} com <strong>${esc(q)}</strong>${res.length >= 60 ? ' (os 60 primeiros)' : ''}` : `Nenhum roteiro com <strong>${esc(q)}</strong>. <a href="#/duvidas/busca/${encodeURIComponent(q)}">Buscar nas dúvidas frequentes</a>.`}</p>
+      <div class="lista-acoes">${linhas}</div></div>`;
+    document.title = `${q} · Busca · Catequistas`;
+  } else if (a === 't') {
     const trilha = cq.trilhas.find((t) => t.id === b);
     if (!trilha) { location.replace('#/catequistas'); return; }
     const pub = cq.publicos.find((p) => p.id === trilha.publico);
-    if (c) {
+    const dados = dadosDa(trilha.id);
+    if (c === 'tudo') {
+      const roteiros = trilha.blocos.map((bl) => {
+        const itens = bl.encontros.filter((e) => roteiroDe(cq, trilha, e)).map((e) => `<section class="cq-tudo-item"><h2 class="cq-tudo-titulo">${e.n}. ${esc(e.titulo)}</h2>${htmlRoteiro(cq, trilha, e, { acoes: false })}</section>`).join('');
+        return itens ? `<h2 class="faq-secao-titulo cq-tudo-bloco">${esc(bl.titulo)}</h2>${itens}` : '';
+      }).join('');
+      html = `${cabVoltar(`#/catequistas/t/${trilha.id}`, 'Voltar aos encontros', `${pub.titulo} · ${trilha.titulo}`, 'Todos os roteiros')}<div class="tela faq cq-tudo">
+        <div class="cq-acoes"><button type="button" class="bt-pri" data-cq-imprimir>${icone('imprimir')}Imprimir ou salvar em PDF</button></div>
+        <p class="sub">${plural(trilha.prontos, 'roteiro', 'roteiros')}. Na janela de impressão, escolha “Salvar como PDF” para guardar o arquivo. Cada roteiro começa numa página nova.</p>
+        ${roteiros}</div>`;
+      document.title = `${pub.titulo} · ${trilha.titulo} · Roteiros · Catequistas`;
+    } else if (c) {
       const enc = encontroDaTrilha(trilha, Number(c));
       if (!roteiroDe(cq, trilha, enc)) { location.replace(`#/catequistas/t/${trilha.id}`); return; }
       const [faq, ob] = await Promise.all([carregarFaq().catch(() => null), carregarObjecoes().catch(() => null)]);
       html = `${cabVoltar(`#/catequistas/t/${trilha.id}`, 'Voltar aos encontros', enc.titulo, `${pub.titulo} · ${trilha.titulo}`)}<div class="tela faq">
-        ${htmlRoteiro(cq, trilha, enc, { faq, ob })}</div>`;
+        ${htmlRoteiro(cq, trilha, enc, { faq, ob, dado: dados.has(enc.n) })}</div>`;
       document.title = `${enc.titulo} · Catequistas`;
     } else if (!trilha.encontros.length) {
       html = `${cabVoltar(`#/catequistas/${pub.id}`, 'Voltar às durações', trilha.titulo, pub.titulo)}<div class="tela">
-        <div class="aviso"><p>Os ${trilha.previstos} encontros desta trilha estão em preparação.</p><p>Enquanto isso, veja a <a href="#/catequistas/t/crisma-2anos">Crisma de 2 anos</a>, que já tem a lista de encontros e um roteiro completo de exemplo.</p></div></div>`;
+        <div class="aviso"><p>Os ${trilha.previstos} encontros desta trilha estão em preparação.</p></div></div>`;
     } else {
       const blocos = trilha.blocos.map((bl) => `<section class="faq-secao"><h2 class="faq-secao-titulo">${esc(bl.titulo)}</h2>
-        <div class="lista-acoes">${bl.encontros.map((e) => htmlEncontroLinha(trilha, e, roteiroDe(cq, trilha, e))).join('')}</div></section>`).join('');
+        <div class="lista-acoes">${bl.encontros.map((e) => htmlEncontroLinha(trilha, e, roteiroDe(cq, trilha, e), dados.has(e.n))).join('')}</div></section>`).join('');
+      const nDados = trilha.encontros.filter((e) => dados.has(e.n)).length;
       html = `${cabVoltar(`#/catequistas/${pub.id}`, 'Voltar às durações', `${pub.titulo} · ${trilha.titulo}`, pub.faixa)}<div class="tela faq">
-        <p class="contagem">${plural(trilha.encontros.length, 'encontro', 'encontros')} · ${plural(trilha.prontos, 'roteiro pronto', 'roteiros prontos')}. Os § indicam a parte do Catecismo de cada encontro.</p>
-        ${blocos}</div>`;
+        <p class="contagem">${plural(trilha.encontros.length, 'encontro', 'encontros')} · ${plural(trilha.prontos, 'roteiro pronto', 'roteiros prontos')}${nDados ? ` · ${nDados} já ${nDados === 1 ? 'dado' : 'dados'} com a turma` : ''}. Os § indicam a parte do Catecismo de cada encontro.</p>
+        ${htmlTempoLiturgico(trilha)}
+        <div class="cq-acoes"><a class="bt-sec" href="#/catequistas/t/${esc(trilha.id)}/tudo">${icone('imprimir')}Imprimir a trilha inteira</a></div>
+        ${blocos}
+        <p class="cq-ajuda">Dentro de cada roteiro, “Marcar como dado” registra o encontro neste aparelho.</p></div>`;
       document.title = `${pub.titulo} · ${trilha.titulo} · Catequistas`;
     }
   } else if (a) {
     const pub = cq.publicos.find((p) => p.id === a);
     if (!pub) { location.replace('#/catequistas'); return; }
-    const linhas = trilhasDoPublico(cq, pub.id).map((t) => `<a class="linha-acao" href="#/catequistas/t/${t.id}"><span class="t"><strong>${esc(t.titulo)}</strong><small>${t.encontros.length ? `${plural(t.encontros.length, 'encontro', 'encontros')} · ${plural(t.prontos, 'roteiro pronto', 'roteiros prontos')}` : `${t.previstos} encontros · em preparação`}</small></span>${icone('dir')}</a>`).join('');
+    const linhas = trilhasDoPublico(cq, pub.id).map((t) => {
+      const n = t.encontros.filter((e) => dadosDa(t.id).has(e.n)).length;
+      return `<a class="linha-acao" href="#/catequistas/t/${t.id}"><span class="t"><strong>${esc(t.titulo)}</strong><small>${t.encontros.length ? `${plural(t.encontros.length, 'encontro', 'encontros')} · ${plural(t.prontos, 'roteiro pronto', 'roteiros prontos')}${n ? ` · ${n} já ${n === 1 ? 'dado' : 'dados'}` : ''}` : `${t.previstos} encontros · em preparação`}</small></span>${icone('dir')}</a>`;
+    }).join('');
     html = `${cabVoltar('#/catequistas', 'Voltar aos públicos', pub.titulo, pub.faixa)}<div class="tela">
       <p class="sub">${esc(pub.descricao)}. Quanto tempo tem a preparação na sua comunidade?</p>
       <div class="lista-acoes">${linhas}</div></div>`;
     document.title = `${pub.titulo} · Catequistas`;
   } else {
     const cartoes = cq.publicos.map((p) => `<a class="cartao-parte" href="#/catequistas/${p.id}"><small>${esc(p.faixa)}</small><strong>${esc(p.titulo)}</strong><span class="cartao-n">${esc(p.descricao)}</span></a>`).join('');
+    const tl = tempoLiturgico();
     html = `${cabecalho('Para catequistas')}<div class="tela">
       <p class="sub">Roteiros de encontros com base no Catecismo, com referências ao YOUCAT, perguntas frequentes e objeções. O que é acolhida, dinâmica ou analogia vem marcado como sugestão pedagógica.</p>
+      ${formCq()}
+      ${tl ? `<p class="cq-ajuda">Estamos no <strong>${esc(tl.nome)}</strong>: cada trilha sugere o encontro deste tempo no alto da lista.</p>` : ''}
       <div><h2 class="rotulo">Para quem é a catequese?</h2><div class="grade-partes">${cartoes}</div></div></div>`;
     document.title = 'Para catequistas · Catecismo';
   }
   main.innerHTML = html;
+  $('#form-cq')?.addEventListener('submit', (ev) => {
+    ev.preventDefault();
+    const q = new FormData(ev.target).get('q').toString().trim();
+    if (q) location.hash = `#/catequistas/busca/${encodeURIComponent(q)}`;
+  });
 }
 
 // Imprimir abre as perguntas e objeções do roteiro (fechadas não saem no papel).
@@ -502,6 +555,18 @@ document.addEventListener('click', (ev) => {
   }
   const b = ev.target.closest('[data-cq-compartilhar]');
   if (b) compartilharRoteiro(b.dataset.cqCompartilhar);
+  const m = ev.target.closest('[data-cq-dado]');
+  if (m) {
+    const [trilhaId, n] = m.dataset.cqDado.split('/');
+    const dados = dadosDa(trilhaId);
+    const dado = !dados.has(Number(n));
+    if (dado) dados.add(Number(n)); else dados.delete(Number(n));
+    pref.gravar(chaveDados(trilhaId), dados.size ? gravarDados(dados) : null);
+    m.classList.toggle('ativo', dado);
+    m.setAttribute('aria-pressed', String(dado));
+    m.innerHTML = `${icone('ok')}${dado ? 'Encontro dado' : 'Marcar como dado'}`;
+    avisoRapido(dado ? 'Encontro marcado como dado' : 'Marca removida');
+  }
 });
 
 async function compartilharRoteiro(chave) {
@@ -689,6 +754,8 @@ function caminhoMetrica(rota, arg) {
   if (rota === 'catequistas') {
     const [a = '', b = '', c = ''] = arg.split('/');
     if (!a) return ['/catequistas', 'Catequistas'];
+    if (a === 'busca') return ['/catequistas/busca', 'Catequistas: busca'];
+    if (a === 't' && c === 'tudo') return [`/catequistas/${b}/todos`, 'Catequistas: imprimir trilha'];
     if (a === 't' && c) return [`/catequistas/${b}/encontro-${c}`, 'Catequistas: roteiro'];
     if (a === 't') return [`/catequistas/${b}`, 'Catequistas: trilha'];
     return [`/catequistas/publico-${a}`, 'Catequistas: público'];
