@@ -188,7 +188,7 @@ analogia: Uma orquestra precisa do maestro, mas a música só acontece se cada m
 agir 5: Conversar com alguém de uma vocação diferente (um padre, uma religiosa, um casal engajado) e perguntar como descobriu sua missão.
 celebrar 10: Leitura de Rm 12,4-8. Oração pelas vocações: cada um reza pela vocação de alguém que conhece e pela sua própria.
 dica: Evite reduzir a vocação dos leigos a ajudar dentro da igreja; o § 898 mostra que o campo próprio é o mundo (família, trabalho, sociedade).
-dica: Este encontro prepara o 49 (missão do leigo); anote as ideias do grupo.
+dica: Este encontro prepara o de “Vocação e missão do leigo”; anote as ideias do grupo.
 material: Bíblia, organograma simples no quadro (Papa, bispos, presbíteros, diáconos, leigos, consagrados).
 
 # tema: comunhao-santos

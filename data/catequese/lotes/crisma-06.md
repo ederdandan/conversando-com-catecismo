@@ -107,7 +107,7 @@ analogia: Depois de um longo inverno, a primeira flor anuncia que a primavera ch
 agir 5: Levar a alegria da Páscoa a alguém triste ou afastado durante a semana (uma visita, uma mensagem, um convite para a Missa).
 celebrar 10: Leitura de Lc 24,28-35. Cada um acende uma vela no círio e diz uma palavra de esperança. Cante um Aleluia.
 dica: Lembre que o tempo pascal dura 50 dias, até Pentecostes: a festa continua.
-dica: Este encontro retoma o 13 (A Ressurreição) de forma celebrativa.
+dica: Este encontro retoma o de “A Ressurreição” de forma celebrativa.
 material: Círio, velas, flores, pano branco, Bíblia.
 
 # tema: pentecostes
@@ -130,7 +130,7 @@ analogia: Um barco a vela pode ser perfeito, mas sem vento fica parado no porto.
 agir 5: Pedir todos os dias da semana um dos frutos do Espírito e praticá-lo concretamente.
 celebrar 10: Leitura de At 2,1-4. Cada um recebe uma chama de papel vermelho, escreve um fruto do Espírito e a cola num cartaz. Cante um canto ao Espírito Santo.
 dica: Se Pentecostes estiver perto da data da Crisma, use este encontro como preparação espiritual intensa.
-dica: Ligue este encontro aos encontros 15 (Espírito Santo) e 27 (Confirmação: o que muda em mim).
+dica: Ligue este encontro aos de “O Espírito Santo” e “Confirmação: o que muda em mim”.
 material: Pano vermelho, velas, chamas de papel, cartaz, Bíblia.
 
 # tema: maria-ano-liturgico

@@ -6,7 +6,6 @@
 # trilha: perseveranca-1ano | perseveranca | 1 ano | 30
 # trilha: perseveranca-2anos | perseveranca | 2 anos | 60
 # trilha: perseveranca-3anos | perseveranca | 3 anos | 90
-# trilha: crisma-1ano | crisma | 1 ano | 30
 # trilha: adultos-2anos | adultos | 2 anos | 60
 # trilha: adultos-1ano | adultos | 1 ano | 30
 # trilha: adultos-6meses | adultos | 6 meses | 20

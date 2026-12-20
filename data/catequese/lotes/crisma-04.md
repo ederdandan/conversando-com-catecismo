@@ -68,7 +68,7 @@ iluminar 20:
 analogia: Um atleta não ganha resistência num dia: treina sempre até que o esforço fica natural. As virtudes são o “treino” do bem; os dons do Espírito são como o vento a favor que faz o barco ir além do que os remos alcançam.
 agir 5: Escolher uma virtude para “treinar” na semana com um ato concreto por dia (por exemplo, temperança: um dia sem celular na hora das refeições).
 celebrar 10: Leitura de Is 11,1-2. Cada um acende uma das velas dizendo o dom de que mais precisa. Termine com o Glória ao Pai.
-dica: Este tema se liga diretamente ao encontro 27 (Confirmação: o que muda em mim): os dons são aumentados pela Crisma (§ 1303).
+dica: Este tema se liga diretamente ao encontro “Confirmação: o que muda em mim”: os dons são aumentados pela Crisma (§ 1303).
 dica: Proponha que cada um escolha um “padroeiro de virtude”: um santo que viveu bem a virtude que querem treinar.
 material: Velas, Bíblia, cartaz com as virtudes e os dons.
 

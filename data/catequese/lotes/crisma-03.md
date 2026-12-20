@@ -70,7 +70,7 @@ analogia: Um casal que comemora o aniversário de casamento todo ano não repete
 agir 5: Planejar o próximo domingo: participar da Missa, tirar um tempo para a família e fazer um gesto de caridade.
 celebrar 10: Mostre as cores litúrgicas (roxo, branco, verde, vermelho) e o que significam. Cada um escolhe o tempo de que mais gosta e diz por quê. Oração de agradecimento pelo domingo.
 dica: Explique o calendário de forma simples: Advento, Natal, Tempo Comum, Quaresma, Páscoa, Tempo Comum.
-dica: Os encontros 53–60 aprofundam os tempos litúrgicos e podem ser encaixados quando chegar cada tempo.
+dica: Os encontros de tempos litúrgicos (no fim da trilha de 2 anos) aprofundam cada tempo e podem ser encaixados quando ele chegar.
 material: Calendário litúrgico, panos ou papéis nas cores litúrgicas, Bíblia.
 
 # tema: sete-sacramentos

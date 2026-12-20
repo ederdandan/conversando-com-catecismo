@@ -8,7 +8,7 @@ Marque `[x]` conforme for concluindo.
 | 0 | Protótipo: telas e encontro 27 | 1 | ✅ feito |
 | 1 | Ajustes da validação, ferramentas de lote e YOUCAT | 0 | ✅ feito (YOUCAT pendente) |
 | 2 | Crisma · 2 anos completa | 59 | ✅ feito |
-| 3 | Crisma · 1 ano | cerca de 10 (o resto reaproveita a fase 2) | |
+| 3 | Crisma · 1 ano | 11 combinados (o resto reaproveita a fase 2) | ✅ feito |
 | 4 | Adultos · 2 anos, 1 ano, 6 meses e intensivo | cerca de 80 | |
 | 5 | Perseverança · 1, 2 e 3 anos | cerca de 90 | |
 | 6 | Infantil · 2 a 5 anos | cerca de 150 | |
@@ -78,9 +78,9 @@ Lotes de cerca de 10 encontros:
 
 ## Fase 3 · Crisma · 1 ano (30 encontros)
 
-- [ ] Definir a lista dos 30 encontros (quais temas da fase 2 se juntam)
-- [ ] Encontros com um tema só: reaproveitam o roteiro da fase 2
-- [ ] Encontros que juntam temas: escrever os temas combinados (cerca de 10)
+- [x] Definir a lista dos 30 encontros (`data/catequese/trilhas/crisma-1ano.md`)
+- [x] Encontros com um tema só: reaproveitam o roteiro da fase 2 (19)
+- [x] Encontros que juntam temas: 11 temas combinados (`lotes/crisma1-01.md`)
 - [ ] Sua revisão
 
 ---
