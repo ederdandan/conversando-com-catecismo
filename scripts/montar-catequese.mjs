@@ -227,6 +227,22 @@ for (const t of temas.values()) for (const r of Object.values(t.roteiros)) {
   delete r.iluminar.herda;
 }
 
+// Analogias extras (data/catequese/analogias/<público>.txt, linhas "tema | analogia"): vão depois das do roteiro.
+const dirAnalogias = path.join(FONTE, 'analogias');
+if (fs.existsSync(dirAnalogias)) for (const f of fs.readdirSync(dirAnalogias).filter((x) => x.endsWith('.txt'))) {
+  const publico = f.replace(/\.txt$/, '');
+  fs.readFileSync(path.join(dirAnalogias, f), 'utf8').split(/\r?\n/).forEach((l, i) => {
+    if (!l.trim() || l.startsWith('//')) return;
+    const m = l.match(/^([a-z0-9-]+)\s*\|\s*(.+\S)\s*$/);
+    const onde = `analogias/${f}:${i + 1}`;
+    if (!m) { erro(`${onde}: use "tema | analogia"`); return; }
+    const r = temas.get(m[1])?.roteiros[publico];
+    if (!r) { erro(`${onde}: não há roteiro ${m[1]}/${publico}`); return; }
+    const lista = (r.iluminar.analogias ??= []);
+    if (lista.includes(m[2])) erro(`${onde}: analogia repetida`); else lista.push(m[2]);
+  });
+}
+
 const PASSOS = ['acolhida', 'ver', 'iluminar', 'agir', 'celebrar'];
 const confereFaixas = (fx, onde) => {
   for (const [a, b] of fx) {

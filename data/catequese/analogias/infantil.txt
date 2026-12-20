@@ -1,0 +1,301 @@
+// Analogias extras dos roteiros infantis (sugestão pedagógica). Formato: tema | analogia
+desejo-de-deus | A criança perdida no mercado só sossega quando encontra a mãe. Nosso coração só sossega em Deus.
+desejo-de-deus | A planta busca a janela para pegar luz. Nós também buscamos Deus.
+revelacao | Um amigo novo vai contando quem é aos poucos. Deus também foi se mostrando aos poucos.
+revelacao | Uma carta conta notícias, mas a visita da pessoa é muito melhor. Em Jesus, Deus veio nos visitar.
+escritura-tradicao | Um rio nasce de uma fonte e se divide em dois braços. A Bíblia e a Tradição vêm da mesma fonte: Deus.
+escritura-tradicao | O álbum de fotos e as histórias que a vovó conta: as duas coisas guardam a memória da família.
+ler-a-biblia | A Bíblia é uma biblioteca: tem muitos livros dentro de um só.
+ler-a-biblia | O mapa ajuda a não se perder na viagem. A Bíblia ajuda a não se perder na vida.
+a-fe | Pulamos na piscina confiando nos braços do pai. A fé é confiar em Deus assim.
+a-fe | A sementinha precisa de água para crescer. A fé precisa de oração para crescer.
+trindade | Uma família tem várias pessoas e um só amor. Deus é uma família de amor.
+trindade | Ninguém consegue pôr o mar num baldinho. A Trindade é um mistério maior que a nossa cabeça, mas podemos amá-la.
+criacao-ser-humano | O jardineiro planta o jardim e entrega a chave para alguém cuidar. Deus nos entregou o mundo para cuidar.
+criacao-ser-humano | Um bolo feito pela mãe tem muito carinho dentro. O mundo foi feito com o carinho de Deus.
+pecado-original | Quem se esconde depois de uma travessura sente medo. Adão e Eva também se esconderam de Deus.
+pecado-original | Um fio solto no tricô desmancha a roupa. O pecado desmanchou a amizade com Deus, e Jesus veio costurar de novo.
+jesus-deus-homem | Jesus chorou, teve fome e se cansou como nós, e fez milagres que só Deus faz.
+jesus-deus-homem | Um rei que deixa o palácio para morar na casa do seu povo. Foi o que Jesus fez.
+maria-mae-de-deus | Maria disse “sim” como quem abre a porta para uma visita muito querida.
+maria-mae-de-deus | A mãe nos pega pela mão e nos leva até o irmão mais velho. Maria nos leva até Jesus.
+reino | O fermento some na massa, mas faz o pão crescer. O Reino cresce assim, sem barulho.
+reino | Uma festa em que todos são convidados e ninguém fica de fora. Assim é o Reino de Deus.
+paixao-morte | Um irmão mais velho que leva a bronca no lugar do menor. Jesus tomou o nosso lugar.
+paixao-morte | Um presente caro mostra o quanto a pessoa nos ama. A cruz mostra o quanto Jesus nos ama.
+ressurreicao | Depois da noite mais escura, o sol nasce. Jesus venceu a morte como o sol vence a noite.
+ressurreicao | A lagarta parece acabar no casulo, mas sai borboleta.
+ascensao-volta | O pai que viaja liga sempre para casa. Jesus está no céu e continua conosco.
+ascensao-volta | O professor sai da sala, mas deixa os alunos com tarefa. Jesus nos deixou uma missão até Ele voltar.
+espirito-santo | O fogo esquenta e ilumina. O Espírito Santo aquece o coração e ilumina a cabeça.
+espirito-santo | A bateria faz o brinquedo funcionar. O Espírito Santo nos dá força para amar.
+igreja-povo-corpo | O corpo tem mãos, pés e olhos, e cada parte ajuda as outras. Assim é a Igreja.
+igreja-povo-corpo | Uma família grande que se reúne no domingo à mesa. A Igreja é a família de Deus.
+igreja-notas | Uma árvore tem muitos galhos e uma só raiz.
+igreja-notas | A corrida de revezamento: o bastão passa de mão em mão desde os Apóstolos até hoje.
+hierarquia-leigos | Na orquestra, o maestro rege e cada músico toca o seu instrumento.
+hierarquia-leigos | O pastor cuida das ovelhas em nome do dono. Os bispos cuidam da Igreja em nome de Jesus.
+comunhao-santos | Uma grande roda de mãos dadas: os que estão no céu e os que estão na terra.
+comunhao-santos | Quando um irmão está doente, os outros rezam por ele. Na família de Deus é assim.
+perdao-pecados | Uma borracha apaga o erro do caderno. O perdão de Deus apaga o pecado.
+perdao-pecados | O pai abraça o filho que volta para casa. Deus abraça quem se arrepende.
+novissimos | No fim da viagem chegamos em casa, onde alguém nos espera de braços abertos.
+novissimos | No fim da colheita se vê o que foi plantado. Jesus vai olhar o amor que plantamos.
+liturgia | Na festa de aniversário todos cantam juntos; ninguém fica só olhando.
+liturgia | Um abraço diz “eu te amo” sem palavras. Os sinais da Missa também falam.
+domingo-ano-liturgico | Cada mês o calendário tem uma cor de festa. A Igreja usa cores para cada tempo.
+domingo-ano-liturgico | O domingo é como o aniversário da Ressurreição, toda semana.
+sete-sacramentos | Os sacramentos são como a comida, o remédio e o abraço que Jesus nos dá pelo caminho.
+sete-sacramentos | Sete janelas por onde entra a luz de Deus na nossa vida.
+batismo | A água lava e dá vida às plantas. No Batismo, Deus lava e dá vida nova.
+batismo | A criança adotada ganha nova família e novo sobrenome. No Batismo, entramos na família de Deus.
+confirmacao-sinais | A pilha nova dá força ao brinquedo. A Crisma dá a força do Espírito Santo.
+confirmacao-sinais | Um carimbo marca o papel. O Espírito Santo marca o crismado para sempre.
+eucaristia | A comida dá força ao corpo. A Eucaristia dá força à alma.
+eucaristia | Um amigo que vem morar dentro do nosso coração.
+penitencia | Quando a roupa suja, lavamos. Quando a alma suja, nos confessamos.
+penitencia | O médico guarda segredo do que o paciente conta. O padre guarda segredo para sempre.
+uncao-ordem-matrimonio | O curativo cuida da ferida; a Unção traz a força de Jesus para o doente.
+uncao-ordem-matrimonio | Um nó bem dado não se desata. No Matrimônio, Deus une o casal para sempre.
+dignidade-bem-aventurancas | Um sorriso de verdade vem de dentro, não do brinquedo novo.
+dignidade-bem-aventurancas | As bem-aventuranças são como placas que mostram o caminho da alegria.
+liberdade-consciencia | A consciência é como um GPS que avisa quando saímos do caminho.
+liberdade-consciencia | A pipa voa livre porque está presa à linha. Sem a linha, ela cai.
+virtudes-dons | O músculo cresce com exercício. A virtude cresce fazendo o bem todo dia.
+virtudes-dons | Os dons do Espírito são como ferramentas numa caixa: cada uma serve para uma coisa.
+pecado | Uma mancha na roupa branca aparece muito. O pecado mancha o coração.
+pecado | Um arranhão e um corte fundo são diferentes. Há pecados leves e pecados graves.
+sociedade-justica | Num lanche repartido, todo mundo come.
+sociedade-justica | Uma corrente é forte quando todos os elos estão firmes.
+lei-graca | As rodinhas ajudam a bicicleta a não cair. A graça de Deus nos ajuda a fazer o bem.
+lei-graca | As regras do jogo deixam a brincadeira boa para todos. A lei de Deus deixa a vida boa.
+mandamento-1 | No coração há um trono, e só Deus pode sentar nele.
+mandamento-1 | A foto da vovó no quarto não é a vovó, mas nos lembra dela. Assim são as imagens dos santos.
+mandamentos-2-3 | Ninguém gosta de ouvir o próprio nome falado com raiva. O nome de Deus merece carinho.
+mandamentos-2-3 | Depois de uma semana cansativa, o domingo é como um encontro marcado com Deus.
+mandamento-4 | Pai e mãe são como as raízes da árvore: seguram e alimentam.
+mandamento-4 | A casa fica em ordem quando cada um faz a sua parte.
+mandamento-5 | A vida é como um vaso precioso: cuidamos para não quebrar.
+mandamento-5 | Fazer as pazes é como apagar um fogo antes que ele cresça.
+mandamentos-7-10 | Se alguém pega o nosso lanche, ficamos tristes. O outro também fica.
+mandamentos-7-10 | Repartir é como acender uma vela com outra: a primeira não perde a luz.
+mandamento-8 | A mentira tem perna curta: logo é descoberta.
+mandamento-8 | Uma palavra maldosa é como pena solta ao vento: não dá para juntar de novo.
+oracao | Planta sem água murcha. Amizade sem conversa esfria. Oração é a água da amizade com Deus.
+oracao | A criança conta tudo para a mãe, o que é bom e o que é ruim. Assim é rezar.
+jesus-ensina-rezar | O filho aprende a falar ouvindo os pais. Aprendemos a rezar ouvindo Jesus.
+jesus-ensina-rezar | O jogador conversa com o técnico antes do jogo. Jesus rezava antes de cada coisa importante.
+expressoes-oracao | Dois amigos sentados olhando o pôr do sol, sem falar nada, e felizes. Isso também é oração.
+expressoes-oracao | O abraço fala sem palavras. Ajoelhar e juntar as mãos também falam com Deus.
+pai-nosso-invocacao | “Papai” é a primeira palavra de muitos bebês. Jesus nos ensinou a chamar Deus de Pai.
+pai-nosso-invocacao | Irmãos dividem a mesma casa. Quem reza “Pai nosso” descobre muitos irmãos.
+pai-nosso-pedidos | O Pai-Nosso é como uma lista de pedidos para o melhor Pai do mundo.
+pai-nosso-pedidos | Pão de cada dia: como a merenda que vem todo dia, não guardamos para um mês.
+missao-leigo | A luz da lanterna serve para iluminar o caminho dos outros.
+missao-leigo | O carteiro leva a carta até a casa das pessoas. Nós levamos Jesus aonde vamos.
+advento | Riscamos os dias no calendário esperando a festa. No Advento contamos os dias para o Natal.
+advento | A vela da coroa acesa a cada semana é como a luz que vai aumentando até Jesus chegar.
+natal | O bebê na manjedoura mostra que Deus não tem medo de ficar pequeno para estar com a gente.
+natal | Uma estrela guiou os Magos. Hoje o presépio nos guia até Jesus.
+quaresma | O atleta treina antes da corrida. A Quaresma é o treino para a Páscoa.
+quaresma | Arrumar a mochila antes da viagem: tiramos o que pesa e levamos o que é bom.
+semana-santa | Um amigo que lava os pés dos outros mostra que amar é servir.
+semana-santa | Depois da tempestade vem o arco-íris. Depois da Sexta-feira Santa vem a Páscoa.
+pascoa | O ovo parece pedra, mas dele sai vida. Por isso ele lembra a Páscoa.
+pascoa | A luz acesa no quarto escuro: Jesus vivo vence o medo.
+pentecostes | Uma fogueira acesa esquenta todos à sua volta. O Espírito encheu os discípulos de coragem.
+pentecostes | O vento enche as velas do barco e ele anda. O Espírito Santo move a Igreja.
+maria-ano-liturgico | Guardamos a foto da mãe com carinho. A Igreja guarda Maria no coração o ano todo.
+maria-ano-liturgico | As contas do terço são como passos dados de mão dada com Maria.
+santos-finados | Os santos são como os campeões que já ganharam a corrida e torcem por nós.
+santos-finados | Quem viaja para longe continua sendo da família. Rezamos pelos que já partiram.
+i-imagem-de-deus | O filho se parece com o pai. Nós nos parecemos com Deus porque podemos amar.
+i-imagem-de-deus | Cada pessoa é como uma peça única feita à mão: não existe outra igual.
+i-anjos | O anjo da guarda é como o guarda que ajuda as crianças a atravessar a rua.
+i-anjos | Os anjos são os mensageiros de Deus, como carteiros do céu.
+p-noe-alianca | Quando fazemos uma promessa, damos a mão. Deus deu o arco-íris como sinal.
+p-noe-alianca | A arca era como um barco salva-vidas para a família de Noé.
+p-abraao | Abraão saiu de casa sem saber o caminho, como quem segue o GPS confiando que vai chegar.
+p-abraao | Contar as estrelas não dá. Assim é a família que Deus prometeu a Abraão.
+i-jose-egito | Uma colcha de retalhos junta pedaços tortos e fica linda. Deus faz assim com a nossa história.
+i-jose-egito | José abriu os braços para os irmãos que o venderam. O perdão é mais forte que a vingança.
+p-moises-exodo | Um pai que tira o filho de um lugar perigoso. Deus tirou o povo da escravidão.
+p-moises-exodo | A coluna de nuvem era como um farol guiando o povo no deserto.
+i-dez-mandamentos | As regras da casa existem porque os pais nos amam.
+i-dez-mandamentos | Dez dedos nas mãos, dez mandamentos para lembrar.
+p-davi-profetas | O pastorzinho Davi era o menor, mas Deus olha o coração, não o tamanho.
+p-davi-profetas | Os profetas eram como os sinaleiros que avisam: “O Salvador está chegando!”
+i-salmos | Tem música para dia alegre e música para dia triste. Os salmos têm oração para cada dia.
+i-salmos | Os salmos são um caderno de orações que Jesus também usava.
+i-elias | Deus não estava no barulho, estava na brisa leve. É no silêncio que se ouve Deus.
+i-elias | O corvo levava comida para Elias. Deus cuida de quem confia nele.
+i-jose-pai | José era como o pedreiro que constrói a casa forte para a família.
+i-jose-pai | O pai que trabalha calado para que nada falte em casa. Assim era São José.
+p-infancia-jesus | A criança aprende o ofício olhando o pai na oficina. Jesus aprendeu com José.
+p-infancia-jesus | Aos doze anos Jesus foi achado no Templo, como o filho que gosta de estar na casa do pai.
+p-batismo-tentacoes | O pai diz “tenho orgulho de você”. Foi o que o Pai disse a Jesus no Jordão.
+p-batismo-tentacoes | O escudo protege o soldado. A Palavra de Deus protegeu Jesus contra as tentações.
+i-providencia | Os passarinhos não fazem estoque, e Deus os alimenta.
+i-providencia | A mãe cobre o filho quando ele dorme, mesmo sem ele perceber. Deus cuida assim.
+i-sinal-da-cruz | A camisa do time mostra de que time somos. O sinal da cruz mostra que somos de Jesus.
+i-sinal-da-cruz | Começar o dia com o sinal da cruz é como dar bom-dia a Deus.
+i-oracoes-basicas | O Pai-Nosso e a Ave-Maria são como as primeiras palavras que aprendemos na língua de Deus.
+i-oracoes-basicas | Uma música que sabemos de cor nos acompanha a vida toda.
+i-igreja-casa | Na casa da vovó cada lugar tem história. Na igreja, cada lugar tem um sentido.
+i-igreja-casa | O altar é como a mesa da família, onde todos comem juntos.
+i-gratidao | “Obrigado” é uma palavra mágica que deixa as pessoas felizes, e deixa Deus feliz também.
+i-gratidao | Antes de dormir, contar as coisas boas do dia é como abrir uma caixinha de presentes.
+p-discipulos | O professor chama a turma para aprender com ele. Jesus chamou os discípulos.
+p-discipulos | Seguir Jesus é como andar na trilha atrás do guia, pisando onde ele pisa.
+p-parabolas | Uma história com surpresa no fim faz a gente pensar. As parábolas de Jesus são assim.
+p-parabolas | Chão duro, pedras, espinhos ou terra boa: que tipo de chão é o meu coração?
+i-bom-pastor | A ovelha perdida não precisa achar o caminho sozinha: o pastor vai buscá-la.
+i-bom-pastor | O pastor carrega a ovelha cansada nos ombros. Jesus nos carrega quando estamos fracos.
+p-milagres | O médico cura com remédio; Jesus curava com a sua palavra, porque é Deus.
+p-milagres | Cinco pães e dois peixes nas mãos de Jesus alimentaram uma multidão. O pouco que damos, Ele multiplica.
+i-jesus-criancas | Uma criança pula no colo de quem ama sem pensar duas vezes. Assim Jesus quer que confiemos nele.
+i-jesus-criancas | Os discípulos queriam afastar as crianças, mas Jesus abriu espaço na roda para elas.
+i-mandamento-amor | Amar é como um bumerangue: quem lança o bem recebe alegria de volta.
+i-mandamento-amor | Um espelho devolve o que mostramos. Jesus pede: trate os outros como gostaria de ser tratado.
+i-ultima-ceia | Na despedida, os amigos jantam juntos. Na Última Ceia, Jesus deu o maior presente: a Eucaristia.
+i-ultima-ceia | “Fazei isto em memória de mim”: cada Missa é como abrir de novo o presente que Jesus deixou.
+i-consciencia | Antes de sair de casa, a gente se olha no espelho. O exame de consciência é olhar o coração no espelho de Deus.
+i-consciencia | Um alarme que toca baixinho quando algo não está certo.
+i-filho-prodigo | O filho voltou com a roupa suja, e o pai deu roupa nova e festa. Deus não fica lembrando o erro.
+i-filho-prodigo | O pai correu ao encontro do filho. Deus dá o primeiro passo para nos abraçar.
+i-confissao-passos | Quando tropeçamos, nos levantamos, limpamos o joelho e seguimos. A Confissão nos põe de pé de novo.
+i-confissao-passos | Arrumar o quarto: primeiro olhamos a bagunça, depois tiramos tudo e deixamos limpo.
+i-presenca-real | Um pão partido em muitos pedaços continua sendo pão. Jesus está inteiro em cada pedacinho da hóstia.
+i-presenca-real | Por fora parece pão, mas por dentro é Jesus. Os olhos veem pão; a fé vê Jesus.
+p-missa-partes | Primeiro a mesa da Palavra, depois a mesa do Pão: duas mesas no mesmo banquete.
+p-missa-partes | Num aniversário primeiro conversamos, depois cantamos e comemos o bolo. A Missa também tem partes.
+i-comungar-bem | Lavamos as mãos antes de comer. Antes de comungar, limpamos o coração.
+i-comungar-bem | Quem espera um amigo querido não fica distraído no portão. Esperamos Jesus com atenção.
+i-primeira-comunhao | O celular conectado ao carregador ganha energia. Quem comunga fica ligado a Jesus.
+i-primeira-comunhao | Quem come junto à mesma mesa vira família. Quem comunga se une a toda a Igreja.
+i-samuel | Samuel achou que era o sacerdote Eli chamando. Às vezes Deus fala e precisamos de alguém que nos ajude a entender.
+i-samuel | Ouvir é como abrir a janela para deixar a voz entrar.
+i-visitacao | Quem recebe uma boa notícia corre para contar. Maria correu para ajudar Isabel.
+i-visitacao | João pulou na barriga de Isabel como quem pula de alegria quando chega alguém querido.
+i-magos | Os magos trouxeram presentes. Nosso melhor presente para Jesus é o coração.
+i-magos | Os magos vieram de longe. Jesus é para todos os povos, perto e longe.
+i-bom-samaritano | Passar reto é fácil; parar para ajudar é amar.
+i-bom-samaritano | O samaritano foi como um curativo vivo para o homem ferido.
+i-zaqueu | Zaqueu subiu na árvore para ver Jesus, e Jesus olhou para cima e o chamou pelo nome.
+i-zaqueu | Quem quebra o brinquedo do amigo pede desculpas e conserta. Zaqueu devolveu o que tinha tirado.
+i-marta-maria | Arrumar a casa toda e esquecer de conversar com a visita. Marta fez isso; Maria escolheu conversar.
+i-marta-maria | O celular precisa parar para carregar. Nós paramos para estar com Jesus.
+i-lazaro | Jesus chorou pelo amigo. Ele sente com a gente quando estamos tristes.
+i-lazaro | Lázaro saiu do túmulo como quem acorda de um sono. Jesus é mais forte que a morte.
+i-transfiguracao | Uma luz que se acende de repente num quarto escuro mostra tudo como é.
+i-transfiguracao | “Escutai-o”: como no jogo, ouvimos o técnico para saber o que fazer.
+i-emaus | Reconhecemos um amigo pelo jeito de rir. Os discípulos reconheceram Jesus no jeito de partir o pão.
+i-emaus | O coração esquenta quando ouvimos alguém que amamos. O coração deles ardia ouvindo Jesus.
+i-pedro | Uma chave abre a porta. Jesus deu a Pedro as chaves para cuidar da sua casa, a Igreja.
+i-pedro | Pedro afundou quando teve medo e Jesus lhe deu a mão. Jesus segura quem pede ajuda.
+i-paulo | Um time adversário que vira o seu melhor jogador. Paulo perseguia e virou apóstolo.
+i-paulo | Paulo escrevia cartas para as comunidades, como quem manda mensagem para amigos distantes.
+p-primeiras-comunidades | Os primeiros cristãos eram como uma família que almoça junta e reparte a comida.
+p-primeiras-comunidades | Uma fogueira fica acesa quando as brasas ficam juntas.
+p-rosario | O terço é como um álbum de fotos da vida de Jesus, que olhamos com Maria.
+p-rosario | Repetir “eu te amo” não cansa quem ama. A Ave-Maria repetida é assim.
+i-sacramentais | A aliança no dedo lembra o casamento. A água benta lembra o nosso Batismo.
+i-sacramentais | O sacramental não é amuleto: é como um bilhete que lembra de rezar.
+i-ceu | Na melhor festa da vida, ninguém quer ir embora. O céu é uma festa que não acaba.
+i-ceu | Uma casa preparada com o nosso quarto já arrumado. Jesus foi preparar lugar para nós.
+p-obras-misericordia | Um copo de água para quem tem sede: pequeno gesto, grande amor.
+p-obras-misericordia | Jesus disse que quem ajuda o pobre ajuda a Ele. É como dar um presente ao próprio Jesus.
+p-santos-jovens | Os santos jovens são como colegas que mostram que dá para ser amigo de Jesus desde cedo.
+p-santos-jovens | Olhar para os santos é como olhar a foto do campeão para ter vontade de treinar.
+i-babel | Num jogo em que ninguém se entende, ninguém ganha. Sem Deus, as pessoas se desentenderam.
+i-babel | Em Pentecostes todos se entenderam: o Espírito Santo é o tradutor do amor.
+i-jaco | Treinar todos os dias cansa, mas faz o atleta vencer. Rezar todos os dias às vezes cansa, mas vale a pena.
+i-jaco | Jacó não soltou até receber a bênção. Quem reza não desiste fácil.
+i-isaias | O anúncio da festa chega antes da festa. Isaías anunciou Jesus muito antes de Ele nascer.
+i-isaias | Uma luz no fim do túnel dá esperança. Isaías falou da luz que viria.
+i-joao-batista | O dedo que aponta para a estrela não é a estrela. João apontava para Jesus.
+i-joao-batista | O arauto anuncia a chegada do rei. João anunciou Jesus.
+i-templo | Os pais levam o filho para apresentar à família. Maria e José apresentaram Jesus no Templo.
+i-templo | Na casa do pai o filho se sente em casa. Jesus se sentia em casa no Templo.
+i-bodas-cana | Faltou vinho e a festa ia acabar. Maria percebeu antes de todo mundo.
+i-bodas-cana | “Fazei tudo o que Ele vos disser” é como a mãe que diz: “Escute o seu irmão mais velho”.
+i-jairo | Quando o pai está com o filho doente, corre atrás de ajuda. Jairo correu até Jesus.
+i-jairo | Pedir com fé é como estender a mão sabendo que alguém vai segurar.
+i-paralitico | Quatro amigos carregando a maca: a fé de uns ajuda os outros.
+i-paralitico | O médico cuida do corpo; Jesus cuida do corpo e do coração.
+i-samaritana | Num dia quente, um copo de água fresca é a melhor coisa. Jesus é a água que mata a sede do coração.
+i-samaritana | Jesus puxou conversa com quem os outros evitavam. Ele não exclui ninguém.
+i-talentos | Um presente guardado na caixa não serve para nada. Talento é para usar.
+i-talentos | Cada lápis da caixa tem uma cor; o desenho fica bonito com todas.
+i-viuva-oferta | Dar o que sobra é fácil; dar do pouco que se tem é amor grande.
+i-viuva-oferta | Duas moedinhas valeram mais que sacos de dinheiro, porque foram dadas com todo o coração.
+p-eucaristia-adoracao | Ficar ao lado de quem amamos, mesmo sem falar, já é presente.
+p-eucaristia-adoracao | A planta se vira para o sol; na adoração, o coração se vira para Jesus.
+p-ecologia | Quem pega um brinquedo emprestado devolve inteiro. O mundo é emprestado por Deus.
+p-ecologia | Numa teia, se um fio arrebenta, a teia toda sente. Na natureza é igual.
+p-matrimonio-familia | Duas mãos que se seguram juntas não deixam a outra cair. Assim é o casal no Matrimônio.
+p-matrimonio-familia | A família é como o ninho que protege os filhotes até aprenderem a voar.
+p-vocacao | Cada instrumento tem um som na orquestra. Deus tem um lugar especial para cada um.
+p-vocacao | Quando alguém nos chama pelo nome, viramos para ouvir. Vocação é Deus chamando pelo nome.
+p-paz-perdao | Desatar um nó apertado leva paciência. O perdão desata os nós do coração.
+p-paz-perdao | Guardar raiva é como carregar uma pedra na mochila: pesa em quem carrega.
+p-testemunho | Um bom exemplo vale mais que mil palavras.
+p-testemunho | O perfume se sente sem ninguém falar dele. Assim é o testemunho do cristão.
+p-esperanca | Plantar uma semente e esperar: sabemos que ela vai crescer.
+p-esperanca | No túnel escuro, a luz lá no fim faz a gente continuar andando.
+p-amizade | Amigo de verdade fica no dia bom e no dia ruim.
+p-amizade | Duas velas acesas juntas iluminam mais.
+p-corpo-saude | Um carro sem manutenção quebra. O corpo também precisa de cuidado.
+p-corpo-saude | Cuidamos de um presente que ganhamos de quem amamos. O corpo é presente de Deus.
+i-criacao-descanso | O campo também descansa para dar boa colheita.
+i-criacao-descanso | O domingo é como uma parada no meio da viagem para olhar a paisagem e agradecer.
+i-jonas | Jonas correu para o lado oposto, mas Deus o trouxe de volta. Deus dá segunda chance.
+i-jonas | Três dias na barriga do peixe e depois saiu vivo: Jesus usou isso para falar da sua ressurreição.
+i-nome-jesus | O nome de uma mãe dito por um filho com carinho. Assim dizemos o nome de Jesus.
+i-nome-jesus | Um nome diz quem a pessoa é. Jesus quer dizer “Deus salva”.
+i-credo | O Creio é como a carteirinha que mostra de que família somos.
+i-credo | Um resumo ajuda a lembrar a matéria toda. O Creio resume a nossa fé.
+i-tome | Tocar para ter certeza: Jesus deixou Tomé tocar porque entende quem duvida.
+i-tome | Não vemos o vento, mas vemos as árvores balançarem. Não vemos Jesus, mas vemos o que Ele faz.
+i-bom-ladrao | Nunca é tarde para pedir desculpas: até no último minuto Jesus abriu a porta.
+i-bom-ladrao | Um pedido curto, “lembra-te de mim”, e Jesus respondeu com um presente enorme.
+i-maria-cruz | Quando estamos doentes, a mãe fica do lado da cama. Maria ficou ao lado de Jesus na cruz.
+i-maria-cruz | Na cruz, Jesus nos deu a sua mãe, como quem divide com os irmãos o que tem de mais precioso.
+i-mandamentos-igreja | O mínimo para uma planta viver: água e sol. O mínimo para a fé viver: Missa, confissão, comunhão.
+i-mandamentos-igreja | Combinados da escola deixam a convivência boa. Os mandamentos da Igreja também.
+i-inveja | A inveja é como olhar o lanche do colega e esquecer de saborear o próprio.
+i-inveja | Bater palmas para o gol do amigo deixa o jogo mais bonito.
+i-pobreza-coracao | Mãos cheias de brinquedos não conseguem receber um abraço.
+i-pobreza-coracao | Um balão sobe quando soltamos o peso.
+i-frutos-espirito | A macieira não precisa se esforçar para dar maçã: o fruto nasce da vida que ela tem.
+i-frutos-espirito | Um jardim regado se enche de flores. O coração regado pelo Espírito se enche de bondade.
+i-intercessao | Pedir algo à mãe para o irmão: é isso que fazemos quando rezamos por alguém.
+i-intercessao | Os amigos do paralítico levaram o amigo a Jesus. Rezar pelos outros é levar alguém a Jesus.
+i-louvor | Torcedor canta para o time mesmo antes de ganhar. Louvamos a Deus porque Ele é bom.
+i-louvor | Os passarinhos cantam de manhã sem pedir nada. Louvar é cantar para Deus.
+i-ritmos-oracao | Escovar os dentes de manhã e à noite: hábitos que viram parte da vida. A oração também.
+i-ritmos-oracao | Dar bom-dia e boa-noite para quem mora com a gente. Fazemos isso com Deus.
+i-pecados-capitais | Uma erva daninha cresce e sufoca as flores. Os pecados capitais puxam outros pecados.
+i-pecados-capitais | Para a preguiça, o esforço; para a raiva, a paciência; para o orgulho, a humildade.
+p-sacerdocio-consagrada | O padre é como a mão de Jesus que abençoa e perdoa.
+p-sacerdocio-consagrada | Os religiosos são como uma placa que aponta para o céu.
+p-trabalho-estudo | Cada tijolo bem colocado ajuda a casa a ficar de pé. Cada tarefa bem feita ajuda o mundo.
+p-trabalho-estudo | Oferecer o estudo a Deus é como fazer um desenho caprichado para dar de presente.
+p-sofrimento | Jesus chorou com quem chorava. Ele não está longe quando sofremos.
+p-sofrimento | Uma pérola nasce de um grãozinho que machucava a ostra. Deus pode tirar o bem do que dói.
+p-outras-religioes | Muitas pessoas procuram Deus como quem procura o caminho no escuro. Nós temos a lanterna, que é Jesus.
+p-outras-religioes | Tratar com respeito quem pensa diferente é como receber bem uma visita.
+p-ecumenismo | Irmãos brigados que fazem as pazes voltam a sentar na mesma mesa.
+p-ecumenismo | Os raios de uma roda se aproximam uns dos outros quando chegam perto do centro, que é Jesus.
+p-ciencia-fe | A lupa e o binóculo mostram coisas diferentes do mesmo mundo.
+p-ciencia-fe | A ciência explica como o bolo foi feito; a fé conta quem fez o bolo e por amor a quem.
+p-redes-sociais | Uma palavra escrita na internet é como tinta na parede: difícil de apagar.
+p-redes-sociais | Antes de postar, perguntar: é verdade? é bom? é necessário?
+p-discernir | Num cruzamento, paramos e olhamos antes de atravessar. Discernir é parar e olhar antes de escolher.
+p-discernir | O GPS mostra o caminho, mas às vezes perguntamos a alguém que conhece a cidade. Pedir conselho também ajuda.
+p-caminho-crisma | O Batismo é o começo; a Crisma é como completar o caminho com mais força.
+p-caminho-crisma | Uma escada: cada degrau nos leva mais perto de Jesus.
+p-envio | O carteiro não fica com a carta: leva a quem precisa receber. Somos enviados com a Boa-Nova.
+p-envio | Uma vela acende outra, e a luz se espalha pela sala.
+i-imaculada | Um copo limpo desde o começo, pronto para receber a água mais pura.
+i-imaculada | Um jardim cuidado desde a primeira semente, sem nenhuma erva daninha.
