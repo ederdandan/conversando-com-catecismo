@@ -11,7 +11,7 @@ Marque `[x]` conforme for concluindo.
 | 3 | Crisma · 1 ano | 11 combinados (o resto reaproveita a fase 2) | ✅ feito |
 | 4 | Adultos · 2 anos, 1 ano, 6 meses e intensivo | 89 | ✅ feito |
 | 5 | Perseverança · 1, 2 e 3 anos | 90 | ✅ feito |
-| 6 | Infantil · 2 a 5 anos | cerca de 150 | |
+| 6 | Infantil · 2 a 5 anos | 150 | ✅ feito |
 | 7 | Melhorias de uso (busca, progresso da turma, imprimir a trilha) | 0 | |
 
 A ordem segue o que é mais próximo do que já existe: a Crisma serve de base para Adultos, e Adultos e Crisma servem de base para Perseverança e Infantil, que pedem mais adaptação de linguagem.
@@ -105,9 +105,9 @@ Lotes de cerca de 10 encontros:
 
 ## Fase 6 · Infantil (cerca de 150 roteiros)
 
-- [ ] Definir as trilhas de 2 a 5 anos (ano a ano, retomando os temas com mais profundidade)
-- [ ] Roteiros `infantil`, com linguagem de 7–10 anos, encontros de 45 min, histórias bíblicas, gestos e cantos
-- [ ] Foco na preparação para a Eucaristia e para a primeira Confissão
+- [x] Trilhas de 2 a 5 anos (`trilhas/infantil.md`): a de 5 anos tem os 142 temas + 8 tempos litúrgicos; as menores são seleções que sempre incluem o núcleo de Confissão e Eucaristia
+- [x] 150 roteiros `infantil` de 45 min (5/5/15/5/10), com pontos próprios em linguagem de criança (temas novos `i-*`)
+- [x] Núcleo de preparação: consciência, pai misericordioso, como me confessar, Última Ceia, presença real, como comungar, frutos da comunhão
 - [ ] Sua revisão
 
 ---
