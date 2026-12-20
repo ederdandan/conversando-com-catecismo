@@ -18,7 +18,7 @@
 //   objetivo: ...
 //   acolhida 5: ...
 //   ver 10: pergunta de partida || orientação ao catequista
-//   iluminar 20:
+//   iluminar 20:              (ou "iluminar 30: =crisma" para herdar os pontos do roteiro da Crisma do mesmo tema)
 //   - ponto doutrinal [1303, 1831]
 //   analogia: ...
 //   agir 5: ...
@@ -118,7 +118,12 @@ function lerLote(arquivo, temas) {
     else if (chave === 'ver') {
       const [pergunta, texto = ''] = valor.split(/\s*\|\|\s*/);
       r.ver = { ...passo, pergunta, texto };
-    } else if (chave === 'iluminar') r.iluminar = { ...passo, pontos: [] };
+    } else if (chave === 'iluminar') {
+      // "iluminar 30: =crisma" (ou "=outro-tema/crisma") herda os pontos já conferidos; "- ..." abaixo acrescenta outros.
+      const h = valor.match(/^=\s*(?:([a-z0-9-]+)\/)?(infantil|perseveranca|crisma|adultos)$/);
+      if (valor && !h) erro(`${aqui}: use "iluminar N:" ou "iluminar N: =publico"`);
+      r.iluminar = { ...passo, pontos: [], ...(h ? { herda: { tema: h[1] || tema.id, publico: h[2], onde: aqui } } : {}) };
+    }
     else if (['acolhida', 'agir', 'celebrar'].includes(chave)) r[chave] = { ...passo, texto: valor };
     else erro(`${aqui}: chave "${chave}" no roteiro`);
   });
@@ -205,6 +210,17 @@ const trilhas = fs.readdirSync(path.join(FONTE, 'trilhas')).filter((f) => f.ends
   .flatMap((f) => lerTrilhas(path.join(FONTE, 'trilhas', f)));
 const ordem = publicos.ordemTrilhas || [];
 trilhas.sort((a, b) => ordem.indexOf(a.id) - ordem.indexOf(b.id));
+
+// Herança de pontos do "Iluminar" entre públicos (a doutrina é a mesma; muda a linguagem do resto).
+for (const t of temas.values()) for (const r of Object.values(t.roteiros)) {
+  const h = r.iluminar?.herda;
+  if (!h) continue;
+  const base = temas.get(h.tema)?.roteiros[h.publico]?.iluminar;
+  if (!base || base.herda) { erro(`${h.onde}: não há roteiro ${h.tema}/${h.publico} (sem herança) para herdar`); continue; }
+  r.iluminar.pontos = [...base.pontos, ...r.iluminar.pontos];
+  r.iluminar.analogia ??= base.analogia;
+  delete r.iluminar.herda;
+}
 
 const PASSOS = ['acolhida', 'ver', 'iluminar', 'agir', 'celebrar'];
 const confereFaixas = (fx, onde) => {
