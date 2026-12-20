@@ -1,4 +1,3 @@
 // Trilhas ainda sem lista de encontros: aparecem no app como "em preparação".
-# trilha: infantil-3anos | infantil | 3 anos | 90
 # trilha: infantil-4anos | infantil | 4 anos | 120
 # trilha: infantil-5anos | infantil | 5 anos | 150
