@@ -30,7 +30,7 @@ Atualizado em 20/12/2026 (v87).
 | Adultos | 89 | 89 | 0 |
 
 - **Refações**: concluídas (v97–v99): 6 Infantil, 4 Perseverança, 5 Crisma, 4 Adultos.
-- **Formato TV/computador (16:9):** 400/400 publicados no Muse (thread aquarela 5bdc2166; Infantil na 95f2498c): Infantil 150 (v116), Perseverança 90 (v125), Crisma 71 (v133), Adultos 89 (v142). Ajustes menores pendentes em `infograficos/refazer-tv.txt`.
+- **Formato TV/computador (16:9):** 400/400 publicados no Muse (thread aquarela 5bdc2166; Infantil na 95f2498c): Infantil 150 (v116), Perseverança 90 (v125), Crisma 71 (v133), Adultos 89 (v142). Ajustes menores refeitos (v143): nada pendente.
   - Fluxo TV: `mk.sh <público> <linha>` (prompt de 10 no clipboard) → colar no Muse, "continue com o 5 a 8", "continue com o 9 e o 10, depois refaça …" → copiar pelo visualizador → `muse.py titulos` → `muse.py montar` → `FMT=tv revisar.mjs` → `FMT=tv publicar.sh`.
 
 ## Como produzir
@@ -85,7 +85,7 @@ No NotebookLM, o arquivo baixado às vezes chega segundos depois. Renomear pelo 
    - [x] `i-samuel` e `jesus-deus-homem`: refeitos no lote 11 (v72).
    - `pecado-original` (perseverança): "comparação sem §".
 5. [ ] Escrever as analogias extras da Crisma e dos Adultos.
-6. [x] Formato TV/computador (16:9): 400/400 (v142). Faltam só os ajustes menores de `refazer-tv.txt`.
+6. [x] Formato TV/computador (16:9): 400/400, ajustes refeitos (v143).
 7. [ ] Opcional: apagar os cadernos sem uso da outra conta (não Plus).
 
 ## Regras que não mudam
