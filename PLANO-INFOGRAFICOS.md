@@ -29,11 +29,7 @@ Atualizado em 20/12/2026 (v87).
 | Crisma | 71 | 71 | 0 |
 | Adultos | 89 | 89 | 0 |
 
-- **Para refazer no fim** (aprovados com ressalva):
-  - Infantil: i-samuel, i-lazaro, i-ceu, i-paralitico, i-jesus-criancas, i-comungar-bem.
-  - Perseverança: p-milagres (antigo), maria-mae-de-deus, hierarquia-leigos, pecado-original (§ na comparação).
-  - Crisma: ler-a-biblia (ícone "7" no compromisso), pecado-original (§ 386-387 repetido), perdao-pecados (título com serifa), mandamentos-7-10 e c-criacao-pecado (§ no compromisso).
-  - Adultos: revelacao (§ 67 no compromisso), escritura-tradicao (§ entre parênteses), pai-nosso-invocacao (aspa sobrando no título), ai-mandamentos (Jesus segurando as tábuas, numerais repetidos).
+- **Refações**: concluídas (v97–v99): 6 Infantil, 4 Perseverança, 5 Crisma, 4 Adultos.
 - **Formato TV/computador (16:9):** nada publicado ainda. Fazer depois do celular, com os prompts `infograficos/prompts/*-tv.txt`.
 
 ## Como produzir
