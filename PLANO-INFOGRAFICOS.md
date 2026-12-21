@@ -27,12 +27,13 @@ Atualizado em 20/12/2026 (v87).
 | Infantil | 150 | 150 | 0 |
 | Perseverança | 90 | 90 | 0 |
 | Crisma | 71 | 71 | 0 |
-| Adultos | 1 | 89 | 88 |
+| Adultos | 89 | 89 | 0 |
 
 - **Para refazer no fim** (aprovados com ressalva):
   - Infantil: i-samuel, i-lazaro, i-ceu, i-paralitico, i-jesus-criancas, i-comungar-bem.
   - Perseverança: p-milagres (antigo), maria-mae-de-deus, hierarquia-leigos, pecado-original (§ na comparação).
   - Crisma: ler-a-biblia (ícone "7" no compromisso), pecado-original (§ 386-387 repetido), perdao-pecados (título com serifa), mandamentos-7-10 e c-criacao-pecado (§ no compromisso).
+  - Adultos: revelacao (§ 67 no compromisso), escritura-tradicao (§ entre parênteses), pai-nosso-invocacao (aspa sobrando no título), ai-mandamentos (Jesus segurando as tábuas, numerais repetidos).
 - **Formato TV/computador (16:9):** nada publicado ainda. Fazer depois do celular, com os prompts `infograficos/prompts/*-tv.txt`.
 
 ## Como produzir
@@ -81,7 +82,7 @@ No NotebookLM, o arquivo baixado às vezes chega segundos depois. Renomear pelo 
 1. [x] Perseverança: 17 baixados, 16 publicados (v61).
 2. [x] Infantil completo, 150/150 (v72): Gemini lotes 1–6 e Muse lotes 7–11.
    - [x] Perseverança 90/90 (v80) e Crisma 71/71 (v87) no Muse.
-   - [ ] Adultos (88) no Muse, em lotes de 10.
+   - [x] Adultos 89/89 (v96) no Muse: celular completo, 400/400.
 3. [-] NotebookLM: dispensado, o Muse é mais rápido.
 4. [ ] Refazer os 3 de `refazer/`:
    - [x] `i-samuel` e `jesus-deus-homem`: refeitos no lote 11 (v72).
