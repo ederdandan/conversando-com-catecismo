@@ -1,11 +1,11 @@
 # Plano — Infográficos ilustrados e analogias dos roteiros
 
 Acompanha a seção **Para catequistas** (ver `PLANO-CATEQUISTAS.md` e `CONTEXTO.md`).
-Atualizado em 20/12/2026 (v72).
+Atualizado em 20/12/2026 (v87).
 
 ## Decisão atual
 - **Gemini, opção "Imagens"** (Nano Banana), na conta Plus dos cadernos (`/u/1/`): **gera 10 infográficos numa só chamada** (teste de 20/12: 10 de 10, 9 aprovados). Antes de abrir o Gemini, avisar o usuário para trocar de conta.
-- **Muse.ai** (aba do usuário): também gera o lote de 10, com qualidade igual à do Gemini. Entrega 4 imagens por resposta, então é preciso pedir "continue" duas vezes (cerca de 3,5 min por lote). Usado nos lotes 7–11 do Infantil.
+- **Muse.ai** (aba do usuário): também gera o lote de 10, com qualidade igual à do Gemini. Entrega 4 imagens por resposta, então é preciso pedir "continue" duas vezes (cerca de 3,5 min por lote). Usado nos lotes 7–11 do Infantil, em toda a Perseverança e em toda a Crisma, na mesma conversa (estilo aquarela, referência `ref-perseveranca.jpg`). Regra 7 do prompt: Jesus aparece uma só vez por cena e ninguém se parece com ele.
 - **NotebookLM**: cerca de 60 por dia, libera por volta das 21h.
 - **ChatGPT: não usar.** O texto saiu correto, mas o visual é diferente demais (cartoon, outra diagramação) e misturaria estilos nas trilhas.
 
@@ -20,18 +20,19 @@ Atualizado em 20/12/2026 (v72).
   - [ ] Crisma: +2 por roteiro (71) → `data/catequese/analogias/crisma.txt`
   - [ ] Adultos: +2 por roteiro (89) → `data/catequese/analogias/adultos.txt`
 
-### Ilustrados publicados (celular 9:16), v72
+### Ilustrados publicados (celular 9:16), v87
 
 | Público | Publicados | Total | Faltam |
 |---|---|---|---|
 | Infantil | 150 | 150 | 0 |
-| Perseverança | 17 | 90 | 73 |
-| Crisma | 1 | 71 | 70 |
+| Perseverança | 90 | 90 | 0 |
+| Crisma | 71 | 71 | 0 |
 | Adultos | 1 | 89 | 88 |
 
-- **Para refazer** (arquivos em `infograficos/refazer/`):
-  - `pecado-original` (perseverança): a comparação do antivírus saiu com "(§ 404)", e comparação não leva §.
-- **Gerados no NotebookLM e ainda não baixados:** Crisma 7, Adultos 4. Na Perseverança há 1 agendado para depois das 21h.
+- **Para refazer no fim** (aprovados com ressalva):
+  - Infantil: i-samuel, i-lazaro, i-ceu, i-paralitico, i-jesus-criancas, i-comungar-bem.
+  - Perseverança: p-milagres (antigo), maria-mae-de-deus, hierarquia-leigos, pecado-original (§ na comparação).
+  - Crisma: ler-a-biblia (ícone "7" no compromisso), pecado-original (§ 386-387 repetido), perdao-pecados (título com serifa), mandamentos-7-10 e c-criacao-pecado (§ no compromisso).
 - **Formato TV/computador (16:9):** nada publicado ainda. Fazer depois do celular, com os prompts `infograficos/prompts/*-tv.txt`.
 
 ## Como produzir
@@ -78,10 +79,10 @@ No NotebookLM, o arquivo baixado às vezes chega segundos depois. Renomear pelo 
 
 ## Próximos passos (em ordem)
 1. [x] Perseverança: 17 baixados, 16 publicados (v61).
-   - [ ] Crisma 7 e Adultos 4: baixar, revisar e publicar.
 2. [x] Infantil completo, 150/150 (v72): Gemini lotes 1–6 e Muse lotes 7–11.
-   - [ ] Perseverança (73), Crisma (70), Adultos (88) no Gemini/Muse, em lotes de 10.
-3. [ ] Às ~21h, voltar ao NotebookLM com cerca de 60 por dia: Crisma, depois Perseverança, depois Adultos.
+   - [x] Perseverança 90/90 (v80) e Crisma 71/71 (v87) no Muse.
+   - [ ] Adultos (88) no Muse, em lotes de 10.
+3. [-] NotebookLM: dispensado, o Muse é mais rápido.
 4. [ ] Refazer os 3 de `refazer/`:
    - [x] `i-samuel` e `jesus-deus-homem`: refeitos no lote 11 (v72).
    - `pecado-original` (perseverança): "comparação sem §".
