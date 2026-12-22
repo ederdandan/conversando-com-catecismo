@@ -31,36 +31,36 @@ function bases() {
   return { paginas: barra(paginas), downloads: barra(downloads) };
 }
 
-// Só a Parte 1 infantil está disponível no piloto; as demais entram como "em breve", sem link.
+// As 12 partes estão disponíveis (22/12/2026); parte sem disponivel aparece como "em breve".
 export const SERIES = [
   {
     id: 'infantil', titulo: 'Infantil', faixa: '7 a 10 anos',
     descricao: 'Davi, Clara e Pedro aprendem a fé em família, com a catequista Ana.',
     partes: [
       { n: 1, titulo: 'O Creio, a nossa fé', paginas: 62, disponivel: true, capa: 'img/quadrinhos/infantil-parte1-capa.webp', pdf: 'infantil-parte1-creio-leve.pdf', pdfMB: '18 MB' },
-      { n: 2, titulo: 'Os Sacramentos, sinais do amor de Deus', capa: 'img/quadrinhos/infantil-parte2-capa.webp', paginas: 62 },
-      { n: 3, titulo: 'Viver como Jesus', capa: 'img/quadrinhos/infantil-parte3-capa.webp', paginas: 62 },
-      { n: 4, titulo: 'Rezar com Jesus', capa: 'img/quadrinhos/infantil-parte4-capa.webp', paginas: 62 },
+      { n: 2, titulo: 'Os Sacramentos, sinais do amor de Deus', disponivel: true, capa: 'img/quadrinhos/infantil-parte2-capa.webp', pdf: 'infantil-parte2-sacramentos-leve.pdf', pdfMB: '18 MB', paginas: 62 },
+      { n: 3, titulo: 'Viver como Jesus', disponivel: true, capa: 'img/quadrinhos/infantil-parte3-capa.webp', pdf: 'infantil-parte3-viver-como-jesus-leve.pdf', pdfMB: '20 MB', paginas: 62 },
+      { n: 4, titulo: 'Rezar com Jesus', disponivel: true, capa: 'img/quadrinhos/infantil-parte4-capa.webp', pdf: 'infantil-parte4-rezar-com-jesus-leve.pdf', pdfMB: '20 MB', paginas: 62 },
     ],
   },
   {
     id: 'adolescentes', titulo: 'Adolescentes — “E agora?”', faixa: '15 a 17 anos',
     descricao: 'Pedro, Marta e João na preparação para a Crisma, com o catequista Paulo.',
     partes: [
-      { n: 1, titulo: 'Creio — e agora?', capa: 'img/quadrinhos/adolescentes-parte1-capa.webp', paginas: 102 },
-      { n: 2, titulo: 'Sacramentos — e agora?', capa: 'img/quadrinhos/adolescentes-parte2-capa.webp', paginas: 102 },
-      { n: 3, titulo: 'Viver como Jesus — e agora?', capa: 'img/quadrinhos/adolescentes-parte3-capa.webp', paginas: 102 },
-      { n: 4, titulo: 'Rezar com Jesus — e agora?', capa: 'img/quadrinhos/adolescentes-parte4-capa.webp', paginas: 102 },
+      { n: 1, titulo: 'Creio — e agora?', disponivel: true, capa: 'img/quadrinhos/adolescentes-parte1-capa.webp', pdf: 'adolescentes-parte1-creio-leve.pdf', pdfMB: '18 MB', paginas: 102 },
+      { n: 2, titulo: 'Sacramentos — e agora?', disponivel: true, capa: 'img/quadrinhos/adolescentes-parte2-capa.webp', pdf: 'adolescentes-parte2-sacramentos-leve.pdf', pdfMB: '17 MB', paginas: 102 },
+      { n: 3, titulo: 'Viver como Jesus — e agora?', disponivel: true, capa: 'img/quadrinhos/adolescentes-parte3-capa.webp', pdf: 'adolescentes-parte3-viver-como-jesus-leve.pdf', pdfMB: '16 MB', paginas: 102 },
+      { n: 4, titulo: 'Rezar com Jesus — e agora?', disponivel: true, capa: 'img/quadrinhos/adolescentes-parte4-capa.webp', pdf: 'adolescentes-parte4-rezar-com-jesus-leve.pdf', pdfMB: '17 MB', paginas: 102 },
     ],
   },
   {
     id: 'adultos', titulo: 'Adultos — “De volta à Igreja”', faixa: '18 anos ou mais',
     descricao: 'Mônica, Camila e Roberto na catequese de Crisma de adultos.',
     partes: [
-      { n: 1, titulo: 'Voltar pra casa — O Creio', capa: 'img/quadrinhos/adultos-parte1-capa.webp', paginas: 62 },
-      { n: 2, titulo: 'Os Sacramentos — sinais que tocam', capa: 'img/quadrinhos/adultos-parte2-capa.webp', paginas: 62 },
-      { n: 3, titulo: 'Viver como Jesus — a fé com os pés no chão', capa: 'img/quadrinhos/adultos-parte3-capa.webp', paginas: 62 },
-      { n: 4, titulo: 'Rezar com Jesus — aprender a escutar', capa: 'img/quadrinhos/adultos-parte4-capa.webp', paginas: 62 },
+      { n: 1, titulo: 'Voltar pra casa — O Creio', disponivel: true, capa: 'img/quadrinhos/adultos-parte1-capa.webp', pdf: 'adultos-parte1-creio-leve.pdf', pdfMB: '11 MB', paginas: 62 },
+      { n: 2, titulo: 'Os Sacramentos — sinais que tocam', disponivel: true, capa: 'img/quadrinhos/adultos-parte2-capa.webp', pdf: 'adultos-parte2-sacramentos-leve.pdf', pdfMB: '12 MB', paginas: 62 },
+      { n: 3, titulo: 'Viver como Jesus — a fé com os pés no chão', disponivel: true, capa: 'img/quadrinhos/adultos-parte3-capa.webp', pdf: 'adultos-parte3-viver-como-jesus-leve.pdf', pdfMB: '9 MB', paginas: 62 },
+      { n: 4, titulo: 'Rezar com Jesus — aprender a escutar', disponivel: true, capa: 'img/quadrinhos/adultos-parte4-capa.webp', pdf: 'adultos-parte4-oracao-leve.pdf', pdfMB: '9 MB', paginas: 62 },
     ],
   },
 ];
@@ -94,7 +94,7 @@ function htmlBiblioteca(ctx) {
     return `<a class="linha-acao qd-serie" href="#/quadrinhos/${s.id}">
       ${capa ? `<img class="qd-capa-mini" src="${esc(capa)}" alt="" width="64" height="85" loading="lazy" decoding="async" />` : `<span class="icone-caixa">${ctx.icone('livro')}</span>`}
       <span class="t"><strong>${esc(s.titulo)}</strong><small>${esc(s.descricao)}</small>
-      <small class="qd-faixa">${esc(s.faixa)} · 4 partes${disponiveis ? ` · ${disponiveis} disponível` : ' · em breve'}</small></span>${ctx.icone('dir')}</a>`;
+      <small class="qd-faixa">${esc(s.faixa)} · 4 partes${disponiveis ? ` · ${disponiveis} ${disponiveis === 1 ? 'disponível' : 'disponíveis'}` : ' · em breve'}</small></span>${ctx.icone('dir')}</a>`;
   }).join('');
   return `${ctx.cabecalho('Quadrinhos')}<div class="tela qd">
     <p class="sub">As quatro partes do Catecismo em história, para cada idade. Leia no site, página por página, ou baixe o PDF leve para guardar e compartilhar.</p>

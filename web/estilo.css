@@ -199,11 +199,24 @@ mark { background: var(--destaque); color: inherit; border-radius: 2px; padding:
 .inicio { display: flex; flex-direction: column; gap: 18px; padding-top: 20px; }
 .sub { color: var(--suave); margin: 0; font-size: 15px; }
 .cartao-leitura {
+  position: relative; overflow: hidden;
   display: flex; flex-direction: column; gap: 10px; padding: 16px;
   background: var(--ouro); color: var(--sobre-ouro); border-radius: 16px; text-decoration: none;
 }
 .cartao-leitura small { font-size: 13px; letter-spacing: .04em; text-transform: uppercase; opacity: .9; }
 .cartao-leitura strong { font: 600 19px/1.3 var(--serif); }
+.cartao-leitura-desc { font-size: 14.5px; line-height: 1.5; opacity: .92; }
+.cartao-leitura-acao {
+  align-self: flex-start; display: inline-flex; align-items: center; gap: 6px;
+  padding: 8px 14px; border-radius: 999px; font-size: 14px; font-weight: 600;
+  background: color-mix(in srgb, var(--sobre-ouro) 12%, transparent);
+}
+.cartao-leitura-acao svg { width: 16px; height: 16px; }
+.cartao-leitura::after {
+  content: "§"; position: absolute; right: 6px; bottom: -52px;
+  font: 600 190px/1 var(--serif); opacity: .13; pointer-events: none;
+}
+.cartao-leitura > * { position: relative; z-index: 1; }
 .linha-progresso { display: flex; align-items: center; gap: 10px; font-size: 13px; }
 .linha-progresso .barra { flex: 1; height: 4px; border-radius: 2px; background: color-mix(in srgb, var(--sobre-ouro) 18%, transparent); }
 .linha-progresso .barra span { display: block; height: 4px; border-radius: 2px; background: var(--sobre-ouro); }
@@ -761,3 +774,121 @@ main.entra-esq { animation: entra-esq .2s ease-out; }
   .qd-capa-vazia { width: 56px; height: 75px; }
 }
 @media print { .qd-acoes, .qd-nav, .qd-barra { display: none !important; } }
+
+/* ---------- computador / tablet (layout PC, 22/12/2026) ----------
+   Celular (até 760px) não muda: tudo aqui dentro é min-width.
+   Navegação/listas até 1152px; leitura em coluna de ~704px; conversa em ~860px. */
+.sumario-lateral { display: none; }
+@media (min-width: 761px) {
+  main { padding: 0 24px 96px; }
+  .cab { margin: 0 -24px; padding-left: 24px; }
+  /* Aa mora no topo; o das telas some para não duplicar */
+  main .bt-aa { display: none; }
+  .topo { padding: 0 max(24px, calc((100% - 1152px) / 2)); gap: 20px; }
+  .nav a { white-space: nowrap; }
+
+  /* larguras por tipo de tela */
+  body[data-rota="conversar"] main, body[data-rota="entrar"] main { max-width: 53.75rem; }
+  body[data-rota="inicio"] main, body[data-rota="sumario"] main, body[data-rota="duvidas"] main,
+  body[data-rota="objecoes"] main, body[data-rota="catequistas"] main, body[data-rota="quadrinhos"] main,
+  body[data-rota="busca"] main, body[data-rota="sobre"] main { max-width: 56rem; }
+
+  /* grades de 2 colunas já no tablet */
+  .lista-acoes { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+  .sumario { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 36px; align-items: start; }
+  .resultados { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .sugestoes { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .fontes-lista { flex-wrap: wrap; overflow-x: visible; mask-image: none; -webkit-mask-image: none; }
+  .faq-lista { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; }
+  .sobre { max-width: 44rem; }
+
+  /* leitor: coluna de leitura centrada; barra flutuante acompanha a coluna */
+  body[data-rota="p"] main { max-width: 72rem; }
+  body[data-rota="p"] .texto, body[data-rota="p"] .faq-cap, body[data-rota="p"] .cap-nav {
+    max-width: 44rem; margin-left: auto; margin-right: auto;
+  }
+  .barra-leitura { max-width: 44rem; bottom: 24px; }
+
+  /* infográfico: TV usa a largura útil; versão simples um pouco maior */
+  .cq-info { max-width: 60rem; margin: 0 auto; width: 100%; }
+  .cq-info-img svg { max-width: 45rem; }
+
+  /* quadrinhos: página maior, sem passar da altura útil da janela */
+  .qd-leitor { --qd-w: min(660px, calc((100dvh - 250px) * .75)); }
+  .qd-pagina, .qd-barra, .qd-nav { max-width: var(--qd-w); }
+}
+@media (min-width: 761px) and (max-width: 1279px) {
+  /* menu completo não cabe com o nome inteiro da marca: fica só o ícone */
+  .topo .marca span { display: none; }
+}
+@media (min-width: 761px) and (max-width: 1023px) {
+  /* tablet estreito: sem marca e menu mais compacto, para caber sem rolar de lado */
+  .topo { gap: 8px; }
+  .topo .marca { display: none; }
+  .nav { margin-left: 0; }
+  .nav a { padding: 8px 7px; font-size: 14.5px; }
+}
+@media (min-width: 1024px) {
+  body[data-rota="inicio"] main, body[data-rota="sumario"] main, body[data-rota="duvidas"] main,
+  body[data-rota="objecoes"] main, body[data-rota="catequistas"] main, body[data-rota="quadrinhos"] main,
+  body[data-rota="busca"] main, body[data-rota="sobre"] main { max-width: 72rem; }
+
+  /* Início: leitura à esquerda, ações em grade à direita */
+  .inicio { display: grid; grid-template-columns: minmax(280px, .75fr) 1.6fr; gap: 20px; align-items: stretch; padding-top: 28px; }
+  .inicio > div:first-child, .inicio > .busca, .inicio > div:last-child { grid-column: 1 / -1; }
+  .inicio .cartao-leitura { padding: 26px; gap: 12px; }
+  .inicio .cartao-leitura strong { font-size: 27px; }
+  .inicio .cartao-leitura-desc { font-size: 15.5px; max-width: 26rem; }
+  .inicio .cartao-leitura .linha-progresso { margin-top: auto; padding-top: 14px; }
+  .inicio .lista-acoes { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .titulo-inicio { font-size: 36px; }
+
+  /* roteiro do catequista: passos na coluna principal, ficha fixa ao lado */
+  .cq-roteiro { display: grid; grid-template-columns: minmax(0, 1fr) 320px; column-gap: 36px; align-items: start; }
+  .cq-roteiro > * { grid-column: 1; min-width: 0; }
+  .cq-roteiro > .cq-ficha {
+    grid-column: 2; grid-row: 1 / span 12; position: sticky; top: calc(var(--topo-h) + 72px);
+  }
+
+  /* quadrinhos: biblioteca em 3 colunas, série em 2 */
+  .qd .lista-acoes { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .tela.qd { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; }
+  .tela.qd > .sub, .tela.qd > .lista-acoes { grid-column: 1 / -1; }
+  .tela.qd.qd-leitor { display: flex; }
+}
+@media (min-width: 1280px) {
+  /* leitor com sumário lateral fixo; texto segue em coluna de leitura */
+  body[data-rota="p"] main {
+    display: grid; grid-template-columns: 260px minmax(0, 44rem);
+    column-gap: 44px; justify-content: center; align-items: start;
+  }
+  body[data-rota="p"] main > .cab { grid-column: 1 / -1; }
+  body[data-rota="p"] .texto, body[data-rota="p"] .faq-cap, body[data-rota="p"] .cap-nav {
+    grid-column: 2; width: 100%;
+  }
+  .sumario-lateral {
+    display: block; grid-column: 1; grid-row: 2 / span 3;
+    position: sticky; top: calc(var(--topo-h) + 72px);
+    max-height: calc(100dvh - var(--topo-h) - 96px); overflow-y: auto;
+    padding: 16px 20px 16px 0; border-right: 1px solid var(--linha);
+    font-size: 14px;
+  }
+  .sumario-lateral .rotulo { margin-bottom: 10px; }
+  .sl-parte { margin-bottom: 10px; }
+  .sl-titulo { display: block; padding: 5px 8px; border-radius: 8px; color: var(--suave); text-decoration: none; line-height: 1.35; }
+  .sl-titulo:hover { color: var(--acento); background: var(--acento-suave); }
+  .sl-parte.atual .sl-titulo { color: var(--acento); font-weight: 700; }
+  .sumario-lateral ol { list-style: none; margin: 4px 0 8px; padding: 0 0 0 8px; border-left: 2px solid var(--acento-suave); }
+  .sumario-lateral li a {
+    display: block; padding: 5px 8px; border-radius: 8px; color: var(--texto);
+    text-decoration: none; line-height: 1.35;
+  }
+  .sumario-lateral li a small { color: var(--suave); white-space: nowrap; }
+  .sumario-lateral li a:hover { color: var(--acento); }
+  .sumario-lateral li a.atual { background: var(--alvo); color: var(--acento); font-weight: 600; }
+}
+@media print {
+  .sumario-lateral { display: none !important; }
+  .cq-roteiro { display: block; }
+  .cq-roteiro > .cq-ficha { position: static; }
+}

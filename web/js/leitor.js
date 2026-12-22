@@ -90,13 +90,24 @@ export function htmlCapitulo(d, cap, { comIA = false } = {}) {
   const seta = (c, dir, rotuloSeta) => (c
     ? `<a class="bt-icone" href="#/p/${c.ini}" aria-label="${rotuloSeta}: ${esc(c.titulo)}" title="${rotuloSeta}: ${esc(c.titulo)}">${icone(dir)}</a>`
     : `<span class="bt-icone" aria-hidden="true"></span>`);
+  const lateral = `<aside class="sumario-lateral" aria-label="Sumário">
+      <p class="rotulo">Sumário</p>
+      ${partesDe(d).map((pt) => {
+        const np = nomeParte(pt.parte, pt.titulo);
+        const daParte = pt.parte === cap.parte;
+        return `<div class="sl-parte${daParte ? ' atual' : ''}">
+          <a class="sl-titulo" href="#/sumario/${pt.parte}">${esc(pt.parte ? `${np.rotulo} · ${np.curto}` : 'Prólogo')}</a>
+          ${daParte ? `<ol>${pt.caps.map((c) => `<li><a href="#/p/${c.ini}"${c === cap ? ' class="atual" aria-current="page"' : ''}>${esc(c.titulo || np.curto)} <small>§ ${c.ini}</small></a></li>`).join('')}</ol>` : ''}
+        </div>`;
+      }).join('')}
+    </aside>`;
   return `<header class="cab cab-leitor">
       <a class="bt-icone" href="#/sumario/${cap.parte}" aria-label="Voltar ao sumário">${icone('esq')}</a>
       <div class="cab-titulos"><small>${esc(rotulo)}${cap.parte ? ` · ${esc(curto)}` : ''}</small><strong>${esc(titulo)}</strong></div>
       <button type="button" class="bt-icone bt-aa" aria-label="Ajustes de leitura">Aa</button>
       <div class="progresso" aria-hidden="true"><span style="width:${pct}%"></span></div>
     </header>
-    <div class="texto">${ps.join('')}</div><div class="faq-cap" hidden></div>${nav}
+    ${lateral}<div class="texto">${ps.join('')}</div><div class="faq-cap" hidden></div>${nav}
     <div class="barra-leitura">
       ${seta(ant, 'esq', 'Capítulo anterior')}
       ${comIA

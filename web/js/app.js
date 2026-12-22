@@ -132,12 +132,16 @@ function telaInicio(d) {
     ? `<a class="cartao-leitura" href="#/p/${ultimo}">
         <small>Continuar a leitura</small>
         <strong>${esc(d.capituloDe(ultimo)?.titulo || 'Catecismo')}</strong>
-        <span class="linha-progresso"><span class="barra"><span style="width:${pct(ultimo)}%"></span></span>§ ${ultimo}</span>
+        <span class="cartao-leitura-desc">Você parou no § ${ultimo} de ${d.totalParagrafos.toLocaleString('pt-BR')}. Retome de onde estava, no seu ritmo.</span>
+        <span class="linha-progresso"><span class="barra"><span style="width:${pct(ultimo)}%"></span></span>${pct(ultimo).replace('.', ',')}%</span>
+        <span class="cartao-leitura-acao">Continuar lendo ${icone('dir')}</span>
       </a>`
     : `<a class="cartao-leitura" href="#/p/1">
         <small>Começar a leitura</small>
         <strong>Prólogo</strong>
+        <span class="cartao-leitura-desc">O Catecismo inteiro, parágrafo por parágrafo, do Prólogo ao Amém final.</span>
         <span class="linha-progresso">§ 1 · ${d.totalParagrafos.toLocaleString('pt-BR')} parágrafos</span>
+        <span class="cartao-leitura-acao">Começar a ler ${icone('dir')}</span>
       </a>`;
   const partes = partesDe(d).filter((pt) => pt.parte > 0).map((pt) => {
     const { curto, rotulo } = nomeParte(pt.parte, pt.titulo);
@@ -868,9 +872,11 @@ async function rotear() {
   const h = decodeURIComponent(location.hash.replace(/^#\/?/, ''));
   const [rota, ...resto] = h.split('/');
   const arg = resto.join('/');
-  const atual = rota === 'p' || rota === 'busca' ? 'sumario' : rota === 'entrar' ? 'sobre' : rota === 'objecoes' ? 'duvidas' : rota === 'catequistas' ? 'inicio' : (rota || 'inicio');
+  const atual = rota === 'p' || rota === 'busca' ? 'sumario' : rota === 'entrar' ? 'sobre' : rota === 'objecoes' ? 'objecoes' : rota === 'catequistas' ? 'catequistas' : (rota || 'inicio');
+  // Nas abas do celular, Objeções continua dentro de Dúvidas e Catequistas dentro do Início.
+  const atualAbas = rota === 'objecoes' ? 'duvidas' : rota === 'catequistas' ? 'inicio' : atual;
   document.querySelectorAll('.nav a, .abas a').forEach((a) => {
-    const ativo = a.dataset.rota === atual;
+    const ativo = a.dataset.rota === (a.closest('.abas') ? atualAbas : atual);
     a.classList.toggle('ativo', ativo);
     if (ativo) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current');
   });
