@@ -161,12 +161,17 @@ test('infográfico: quebra respeita a largura e todo roteiro gera SVG válido', 
 });
 
 test('infográficos ilustrados: cada imagem declarada existe e o roteiro mostra o botão', () => {
+  // No CI, a existência é conferida na lista de arquivos do repo de mídia
+  // (midia-arquivos.json, baixada pelo workflow); local, no clone irmão.
+  const listaUrl = new URL('../midia-arquivos.json', import.meta.url);
+  const naMidia = fs.existsSync(listaUrl)
+    ? new Set(JSON.parse(fs.readFileSync(listaUrl, 'utf8')).tree.map((e) => e.path))
+    : null;
   let n = 0;
   for (const t of cq.temas) for (const r of Object.values(t.roteiros)) for (const src of Object.values(r.ilustrado || {})) {
     const arquivo = src.replace(/^img\//, '');
-    // Clone irmão (local), pasta midia/ (CI baixa o repo de mídia) ou pasta antiga no site.
-    assert.ok([`../../conversando-com-catecismo-midia/${arquivo}`, `../midia/${arquivo}`, `../web/${src}`]
-      .some((u) => fs.existsSync(new URL(u, import.meta.url))), src);
+    assert.ok(naMidia ? naMidia.has(arquivo)
+      : fs.existsSync(new URL(`../../conversando-com-catecismo-midia/${arquivo}`, import.meta.url)), src);
     n++;
   }
   assert.ok(n >= 5);

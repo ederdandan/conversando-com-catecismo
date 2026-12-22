@@ -21,11 +21,16 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      # Imagens moram no repo de mídia; o teste confere que cada infográfico declarado existe lá.
-      - uses: actions/checkout@v4
-        with:
-          repository: ederdandan/conversando-com-catecismo-midia
-          path: midia
+      # Imagens moram no repo de mídia; em vez de baixar o repo inteiro (centenas de MB),
+      # baixa só a lista de arquivos dele para o teste conferir os infográficos declarados.
+      - name: Lista de arquivos do repo de mídia
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          curl -fsSL -H "Authorization: Bearer $GH_TOKEN" -H "Accept: application/vnd.github+json" \
+            "https://api.github.com/repos/ederdandan/conversando-com-catecismo-midia/git/trees/main?recursive=1" \
+            -o midia-arquivos.json
+          node -e "const j=require('./midia-arquivos.json'); if(j.truncated) throw new Error('lista truncada'); console.log(j.tree.length,'arquivos na mídia')" 
       - uses: actions/setup-node@v4
         with:
           node-version: 22
