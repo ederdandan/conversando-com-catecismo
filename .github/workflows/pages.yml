@@ -21,6 +21,11 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      # Imagens moram no repo de mídia; o teste confere que cada infográfico declarado existe lá.
+      - uses: actions/checkout@v4
+        with:
+          repository: ederdandan/conversando-com-catecismo-midia
+          path: midia
       - uses: actions/setup-node@v4
         with:
           node-version: 22
