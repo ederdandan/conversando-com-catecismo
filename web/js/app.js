@@ -11,6 +11,8 @@ import { aspas, buscarFaq, carregarFaq, htmlListaPerguntas, htmlPergunta, pergun
 import { buscarObjecoes, carregarObjecoes, htmlListaObjecoes, htmlObjecao, objecoesDoCapitulo, objecoesDoTema } from './objecoes.js';
 import { buscarRoteiros, carregarCatequese, chaveDados, encontroDaTrilha, gravarDados, htmlEncontroLinha, htmlRoteiro, lerDados, roteiroDe, tempoLiturgico, trilhasDoPublico } from './catequese.js';
 import { baixarPng, medidorCanvas, svgInfografico, usarMedidor } from './infografico.js';
+import { urlMidia } from './config.js';
+import { telaQuadrinhos } from './quadrinhos.js';
 
 const $ = (s, el = document) => el.querySelector(s);
 const main = $('#conteudo');
@@ -157,6 +159,7 @@ function telaInicio(d) {
         <a class="linha-acao" href="#/duvidas"><span class="icone-caixa">${icone('duvida')}</span><span class="t"><strong>Dúvidas frequentes</strong><small id="n-duvidas">Perguntas de católicos, respondidas com o Catecismo</small></span>${icone('dir')}</a>
         <a class="linha-acao" href="#/objecoes"><span class="icone-caixa">${icone('cruz')}</span><span class="t"><strong>Respostas a objeções</strong><small id="n-objecoes">O que dizer quando questionam a fé católica</small></span>${icone('dir')}</a>
         <a class="linha-acao" href="#/catequistas"><span class="icone-caixa">${icone('livro')}</span><span class="t"><strong>Para catequistas</strong><small>Roteiros de encontros para cada idade e duração da catequese</small></span>${icone('dir')}</a>
+        <a class="linha-acao" href="#/quadrinhos"><span class="icone-caixa">${icone('imagem')}</span><span class="t"><strong>Quadrinhos do Catecismo</strong><small>As quatro partes em história, para crianças, adolescentes e adultos</small></span>${icone('dir')}</a>
         <a class="linha-acao" href="#/conversar"><span class="icone-caixa">${icone('chat')}</span><span class="t"><strong>Tire uma dúvida</strong><small>${temIA() ? 'Um catequista responde com o Catecismo' : 'Escreva sua pergunta; a resposta vem do Catecismo'}</small></span>${icone('dir')}</a>
       </div>
       <div>
@@ -513,9 +516,10 @@ async function telaCatequistas(arg) {
         const desejado = window.matchMedia('(min-width: 761px)').matches ? 'tv' : 'celular';
         const padrao = fmts.some(([k]) => k === desejado) ? desejado : fmts[0][0];
         const abas = fmts.length > 1 ? `<div class="cq-formatos" role="group" aria-label="Formato">${fmts.map(([k, t]) => `<button type="button" class="bt-sec${k === padrao ? ' ativo' : ''}" data-cq-formato="${k}" aria-pressed="${k === padrao}">${t}</button>`).join('')}</div>` : '';
+        const urlInfo = (k) => urlMidia(r.ilustrado[k].replace(/^img\//, ''));
         const imgs = fmts.map(([k, t]) => `<figure class="cq-ilustrado" data-formato="${k}"${k === padrao ? '' : ' hidden'}>
-          <img ${k === padrao ? `src="${esc(r.ilustrado[k])}" fetchpriority="high"` : `data-src="${esc(r.ilustrado[k])}" loading="lazy"`} alt="Infográfico ilustrado: ${esc(enc.titulo)} (${t})" decoding="async" />
-          <div class="cq-acoes"><a class="bt-pri" href="${esc(r.ilustrado[k])}" download="${nome}-${k}.webp" data-cq-baixar="${esc(trilha.id)}/${enc.n}/${k}">${icone('imagem')}Baixar imagem</a></div></figure>`).join('');
+          <img ${k === padrao ? `src="${esc(urlInfo(k))}" fetchpriority="high"` : `data-src="${esc(urlInfo(k))}" loading="lazy"`} alt="Infográfico ilustrado: ${esc(enc.titulo)} (${t})" decoding="async" />
+          <div class="cq-acoes"><a class="bt-pri" href="${esc(urlInfo(k))}" download="${nome}-${k}.webp" data-cq-baixar="${esc(trilha.id)}/${enc.n}/${k}">${icone('imagem')}Baixar imagem</a></div></figure>`).join('');
         html = `${cabVoltar(`#/catequistas/t/${trilha.id}/${enc.n}`, 'Voltar ao roteiro', enc.titulo, 'Infográfico')}<div class="tela cq-info">
           <p class="sub">Infográfico ilustrado, conferido com o roteiro e os § do Catecismo. Para mostrar à turma ou mandar no grupo.</p>
           ${abas}${imgs}
@@ -595,7 +599,18 @@ document.addEventListener('click', (ev) => {
     });
   }
   const baixar = ev.target.closest('[data-cq-baixar]');
-  if (baixar) contarEvento(`catequistas/ilustrado/${baixar.dataset.cqBaixar}`, 'Baixar infográfico ilustrado');
+  if (baixar) {
+    contarEvento(`catequistas/ilustrado/${baixar.dataset.cqBaixar}`, 'Baixar infográfico ilustrado');
+    // A imagem mora no repositório de mídia (outro endereço): sem isto, o clique só abriria a imagem.
+    ev.preventDefault();
+    fetch(baixar.href).then((r) => { if (!r.ok) throw new Error(r.status); return r.blob(); }).then((blob) => {
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = baixar.getAttribute('download') || 'infografico.webp';
+      a.click();
+      setTimeout(() => URL.revokeObjectURL(a.href), 10000);
+    }).catch(() => window.open(baixar.href, '_blank', 'noopener'));
+  }
   const png = ev.target.closest('[data-cq-png]');
   if (png) {
     const svg = main.querySelector('.cq-info-img svg');
@@ -759,6 +774,7 @@ function telaSobre(d) {
     <div class="lista-acoes">
       <div id="linha-instalar"></div>
       <a class="linha-acao" href="#/catequistas"><span class="icone-caixa">${icone('livro')}</span><span class="t"><strong>Para catequistas</strong><small>Roteiros de encontros com o Catecismo</small></span>${icone('dir')}</a>
+      <a class="linha-acao" href="#/quadrinhos"><span class="icone-caixa">${icone('imagem')}</span><span class="t"><strong>Quadrinhos do Catecismo</strong><small>Leia no site ou baixe o PDF leve</small></span>${icone('dir')}</a>
       <button type="button" class="linha-acao abrir-ajustes"><span class="icone-caixa"><span class="aa">Aa</span></span><span class="t"><strong>Tamanho da letra e tema</strong><small>Letra maior ou menor e cores do app</small></span>${icone('dir')}</button>
       ${ia
     ? `<button type="button" class="linha-acao" id="bt-sair-ia"><span class="icone-caixa">${icone('chat')}</span><span class="t"><strong>Sair do modo IA</strong><small>O chat volta a responder só pelo Compêndio</small></span>${icone('dir')}</button>`
@@ -799,6 +815,12 @@ function telaSobre(d) {
 // ---------- métricas: nome estável de cada tela (sem dados da pessoa) ----------
 function caminhoMetrica(rota, arg) {
   const fixas = { inicio: 'Início', busca: 'Busca', conversar: 'Conversar', entrar: 'Código de convite' };
+  if (rota === 'quadrinhos') {
+    const [a = '', b = ''] = arg.split('/');
+    if (!a) return ['/quadrinhos', 'Quadrinhos'];
+    if (!b) return [`/quadrinhos/${a}`, 'Quadrinhos: série'];
+    return [`/quadrinhos/${a}/parte-${b}/leitor`, 'Quadrinhos: leitor'];
+  }
   if (rota === 'sumario') return ['/ler', 'Ler o Catecismo'];
   if (rota === 'sobre') return ['/mais', 'Mais'];
   if (rota === 'catequistas') {
@@ -859,7 +881,7 @@ async function rotear() {
   if (rota === 'entrar') return telaEntrar(main, { carregar, obterIndice });
   let d;
   try {
-    if (!main.querySelector('.texto, .inicio, .sumario, .resultados, .faq')) telaCarregando();
+    if (!main.querySelector('.texto, .inicio, .sumario, .resultados, .faq, .qd')) telaCarregando();
     d = await carregar();
   } catch (e) { return telaErro(e); }
   if (rota === 'p') return telaLeitor(d, Number(arg));
@@ -868,6 +890,7 @@ async function rotear() {
   if (rota === 'duvidas') return telaFaq(d, arg);
   if (rota === 'objecoes') return telaObjecoes(d, arg);
   if (rota === 'catequistas') return telaCatequistas(arg);
+  if (rota === 'quadrinhos') return telaQuadrinhos(main, arg, { icone, cabecalho, cabVoltar });
   if (rota === 'sobre') return telaSobre(d);
   return telaInicio(d);
 }

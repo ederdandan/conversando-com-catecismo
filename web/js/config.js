@@ -14,3 +14,17 @@ function urlApi() {
 }
 
 export const API_URL = urlApi();
+
+// Endereço-base das imagens pesadas (infográficos ilustrados e páginas dos quadrinhos),
+// servidas pelo repositório de mídia separado para a publicação do site continuar rápida.
+// Para migrar de hospedagem (ex.: Cloudflare), basta trocar esta linha.
+// Teste local: localStorage.setItem('midia_url', 'http://127.0.0.1:8766/')
+const MIDIA = 'https://ederdandan.github.io/conversando-com-catecismo-midia/';
+export function urlMidia(caminho) {
+  let base = MIDIA;
+  try {
+    const manual = localStorage.getItem('midia_url');
+    if (manual) base = manual;
+  } catch { /* sem armazenamento */ }
+  return `${base.replace(/\/?$/, '/')}${caminho.replace(/^\//, '')}`;
+}

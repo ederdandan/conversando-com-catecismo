@@ -243,8 +243,11 @@ if (fs.existsSync(dirAnalogias)) for (const f of fs.readdirSync(dirAnalogias).fi
   });
 }
 
-// Infográficos ilustrados (gerados fora e revisados): web/img/infograficos/<tema>-<público>-<celular|tv>.webp
-const dirInfo = path.join(RAIZ, 'web', 'img', 'infograficos');
+// Infográficos ilustrados (gerados fora e revisados): moram no repositório de mídia irmão
+// (conversando-com-catecismo-midia/infograficos/<tema>-<público>-<celular|tv>.webp), fora do
+// repositório do site para a publicação continuar rápida. Sem o clone irmão, usa a pasta antiga.
+const dirMidia = path.join(RAIZ, '..', 'conversando-com-catecismo-midia', 'infograficos');
+const dirInfo = fs.existsSync(dirMidia) ? dirMidia : path.join(RAIZ, 'web', 'img', 'infograficos');
 if (fs.existsSync(dirInfo)) for (const f of fs.readdirSync(dirInfo)) {
   const m = f.match(/^([a-z0-9-]+)-(infantil|perseveranca|crisma|adultos)-(celular|tv)\.webp$/);
   if (!m) { erro(`img/infograficos/${f}: use <tema>-<público>-<celular|tv>.webp`); continue; }

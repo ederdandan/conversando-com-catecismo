@@ -163,7 +163,7 @@ test('infográfico: quebra respeita a largura e todo roteiro gera SVG válido', 
 test('infográficos ilustrados: cada imagem declarada existe e o roteiro mostra o botão', () => {
   let n = 0;
   for (const t of cq.temas) for (const r of Object.values(t.roteiros)) for (const src of Object.values(r.ilustrado || {})) {
-    assert.ok(fs.existsSync(new URL(`../web/${src}`, import.meta.url)), src);
+    assert.ok(fs.existsSync(new URL(`../../conversando-com-catecismo-midia/${src.replace(/^img\//, '')}`, import.meta.url)) || fs.existsSync(new URL(`../web/${src}`, import.meta.url)), src);
     n++;
   }
   assert.ok(n >= 5);
