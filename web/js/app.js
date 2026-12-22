@@ -508,9 +508,13 @@ async function telaCatequistas(arg) {
         <div class="cq-info-img">${svgInfografico(cq, trilha, enc)}</div>`;
       if (r.ilustrado) {
         const fmts = [['celular', 'Celular'], ['tv', 'TV e computador']].filter(([k]) => r.ilustrado[k]);
-        const abas = fmts.length > 1 ? `<div class="cq-formatos" role="group" aria-label="Formato">${fmts.map(([k, t], i) => `<button type="button" class="bt-sec${i ? '' : ' ativo'}" data-cq-formato="${k}" aria-pressed="${!i}">${t}</button>`).join('')}</div>` : '';
-        const imgs = fmts.map(([k, t], i) => `<figure class="cq-ilustrado" data-formato="${k}"${i ? ' hidden' : ''}>
-          <img src="${esc(r.ilustrado[k])}" alt="Infográfico ilustrado: ${esc(enc.titulo)} (${t})" loading="lazy" decoding="async" />
+        // Padrão pela largura da tela (mesmo corte do CSS): computador/TV abre em 16:9, celular em 9:16.
+        // Só o formato exibido ganha src e baixa; o outro fica em data-src e só carrega ao tocar na aba.
+        const desejado = window.matchMedia('(min-width: 761px)').matches ? 'tv' : 'celular';
+        const padrao = fmts.some(([k]) => k === desejado) ? desejado : fmts[0][0];
+        const abas = fmts.length > 1 ? `<div class="cq-formatos" role="group" aria-label="Formato">${fmts.map(([k, t]) => `<button type="button" class="bt-sec${k === padrao ? ' ativo' : ''}" data-cq-formato="${k}" aria-pressed="${k === padrao}">${t}</button>`).join('')}</div>` : '';
+        const imgs = fmts.map(([k, t]) => `<figure class="cq-ilustrado" data-formato="${k}"${k === padrao ? '' : ' hidden'}>
+          <img ${k === padrao ? `src="${esc(r.ilustrado[k])}" fetchpriority="high"` : `data-src="${esc(r.ilustrado[k])}" loading="lazy"`} alt="Infográfico ilustrado: ${esc(enc.titulo)} (${t})" decoding="async" />
           <div class="cq-acoes"><a class="bt-pri" href="${esc(r.ilustrado[k])}" download="${nome}-${k}.webp" data-cq-baixar="${esc(trilha.id)}/${enc.n}/${k}">${icone('imagem')}Baixar imagem</a></div></figure>`).join('');
         html = `${cabVoltar(`#/catequistas/t/${trilha.id}/${enc.n}`, 'Voltar ao roteiro', enc.titulo, 'Infográfico')}<div class="tela cq-info">
           <p class="sub">Infográfico ilustrado, conferido com o roteiro e os § do Catecismo. Para mostrar à turma ou mandar no grupo.</p>
@@ -583,7 +587,12 @@ document.addEventListener('click', (ev) => {
   const fmt = ev.target.closest('[data-cq-formato]');
   if (fmt) {
     main.querySelectorAll('[data-cq-formato]').forEach((b) => { const on = b === fmt; b.classList.toggle('ativo', on); b.setAttribute('aria-pressed', String(on)); });
-    main.querySelectorAll('.cq-ilustrado').forEach((f) => { f.hidden = f.dataset.formato !== fmt.dataset.cqFormato; });
+    main.querySelectorAll('.cq-ilustrado').forEach((f) => {
+      f.hidden = f.dataset.formato !== fmt.dataset.cqFormato;
+      // O formato escondido não baixou ao abrir a tela: carrega só agora, ao ser exibido.
+      const img = f.querySelector('img[data-src]');
+      if (!f.hidden && img) { img.src = img.dataset.src; img.removeAttribute('data-src'); }
+    });
   }
   const baixar = ev.target.closest('[data-cq-baixar]');
   if (baixar) contarEvento(`catequistas/ilustrado/${baixar.dataset.cqBaixar}`, 'Baixar infográfico ilustrado');
